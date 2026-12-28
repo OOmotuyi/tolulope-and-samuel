@@ -46,9 +46,27 @@
     error.textContent = 'Unable to load seating. Please ask an usher for your table.';
     $('results').append(error); input.disabled = true;
   }
-  $('search-form').addEventListener('submit', event => { event.preventDefault(); renderResults(); });
+  const compact = () => window.matchMedia('(max-width: 950px), (pointer: coarse)')?.matches;
+  $('search-form').addEventListener('submit', event => {
+    event.preventDefault();
+    clearTimeout(searchTimer);
+    if (core.normalize(input.value).length < 2) {
+      $('results').textContent = 'Enter at least two letters to search.';
+      input.focus();
+      return;
+    }
+    renderResults();
+    if (compact()) {
+      input.blur();
+      $('results').focus({preventScroll:true});
+      $('results').scrollIntoView({block:'start'});
+    }
+  });
   let searchTimer; input.addEventListener('input', () => { clearTimeout(searchTimer); searchTimer = setTimeout(renderResults, 120); });
-  $('browse').addEventListener('click', () => { if ($('chart-section').hidden) showChart(); else { $('chart-section').hidden = true; $('browse').setAttribute('aria-expanded', 'false'); $('browse').textContent = 'View the seating chart ↓'; } });
+  $('browse').addEventListener('click', () => { if ($('chart-section').hidden) {
+      showChart();
+      if (compact() && !/^#table-/.test(location.hash)) $('chart-section').scrollIntoView({block:'start'});
+    } else { $('chart-section').hidden = true; $('browse').setAttribute('aria-expanded', 'false'); $('browse').textContent = 'View the seating chart ↓'; } });
   $('print').addEventListener('click', () => { showChart(); window.print(); });
 })();
 
@@ -82,6 +100,7 @@
   function selectTab(index) {
     location.hash = index ? '#seating' : '#program';
     renderTab();
+    window.scrollTo({top:0,behavior:'instant'});
     tabs[index].focus({preventScroll:true});
   }
   tabs.forEach((tab,index) => {
