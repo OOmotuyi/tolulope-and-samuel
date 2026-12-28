@@ -25,7 +25,9 @@
     if (manual) playing = false;
     index = (n + slides.length) % slides.length;
     slides.forEach((slide,i) => {
-      slide.classList.toggle('current', i === index);
+      const offset = (i-index+slides.length) % slides.length;
+      slide.classList.toggle('current', offset === 0);
+      slide.setAttribute('data-place', offset === 1 ? 'right' : offset === slides.length-1 ? 'left' : 'back');
       slide.setAttribute('aria-hidden', String(i !== index));
       markers[i].setAttribute('aria-current', String(i === index));
     });

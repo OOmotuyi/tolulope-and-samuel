@@ -8,26 +8,46 @@
   <meta name="description" content="View the program and find your table at Tolulope and Samuel's wedding.">
   <title>Tolulope &amp; Samuel · Our Wedding</title>
   <link rel="icon" href="assets/monogram.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="style.css?v=gallery-1">
+  <link rel="preload" href="assets/fonts/regular.woff" as="font" type="font/woff" crossorigin>
+  <link rel="stylesheet" href="style.css?v=pearl-3">
   <script src="config.js" defer></script>
   <script src="snapshot.js?v=seating-20261228-2" defer></script>
   <script src="core.js?v=20261228-1" defer></script>
-  <script src="app.js?v=gallery-1" defer></script>
-  <script src="gallery.js?v=1" defer></script>
+  <script src="app.js?v=pearl-3" defer></script>
+  <script src="gallery.js?v=pearl-3" defer></script>
 </head>
 <body>
 <a class="skip" id="skip-details" href="#event-tabs">Skip to wedding information</a>
 <header class="topbar" id="site-header"><a class="brand" href="./" aria-label="Tolulope and Samuel home">T<span>&amp;</span>S</a><span class="occasion">THE WEDDING OF TOLULOPE &amp; SAMUEL</span><span class="date">12.29.26</span></header>
 <main>
   <section class="invitation" id="invitation" aria-labelledby="couple-names" hidden>
-    <div class="invitation-inner">
-      <div class="album" role="region" aria-roledescription="carousel" aria-label="Tolulope and Samuel">
-        <div class="photo-stage" tabindex="0" aria-label="Wedding portraits. Use the left and right arrows to browse.">
-          <img src="assets/portrait-1.webp" alt="Samuel turns to Tolulope as she smiles with her hands on her cheeks" class="current" fetchpriority="high">
+    <div class="mast">
+      <span>December 29, 2026</span>
+      <span class="crest" aria-hidden="true">T<i>&amp;</i>S</span>
+      <span>Webster, Texas</span>
+    </div>
+    <div class="vows">
+      <div class="hero-photo">
+        <img width="1343" height="671" src="assets/tolulope-samuel.webp" fetchpriority="high" alt="Tolulope and Samuel smiling at one another outdoors">
+        <i class="spark s1" aria-hidden="true"></i><i class="spark s2" aria-hidden="true"></i>
+      </div>
+      <div class="greeting">
+        <p class="salutation">Welcome to the wedding of</p>
+        <h1 id="couple-names"><span>Tolulope</span> <em>&amp;</em> <span>Samuel</span></h1>
+        <p class="gather">We’re so glad you’re here.</p>
+        <nav class="invitation-links" id="welcome-links" aria-label="Wedding day">
+          <a href="#program">Program of Events <span aria-hidden="true">↗</span></a>
+          <a href="#seating">Find Your Seat <span aria-hidden="true">↗</span></a>
+        </nav>
+      </div>
+    </div>
+    <div class="keepsake">
+      <div class="album" role="region" aria-roledescription="carousel" aria-label="Our photographs">
+        <div class="photo-stage" tabindex="0" aria-label="Use the left and right arrows to browse our photos">
+          <img src="assets/portrait-1.webp" alt="Samuel turns to Tolulope as she smiles with her hands on her cheeks" class="current">
           <img src="assets/portrait-3.webp" alt="Tolulope looks up at Samuel as he embraces her" aria-hidden="true">
           <img src="assets/portrait-2.webp" alt="The couple holding hands beside the lake" aria-hidden="true">
           <img src="assets/portrait-4.webp" alt="Samuel and Tolulope relaxing together in navy armchairs" aria-hidden="true">
-          <img class="panorama" src="assets/tolulope-samuel.webp" alt="Tolulope and Samuel smiling at one another outdoors" aria-hidden="true">
         </div>
         <div class="album-controls">
           <button type="button" data-step="-1" aria-label="Previous photograph">←</button>
@@ -35,17 +55,13 @@
           <button type="button" data-step="1" aria-label="Next photograph">→</button>
           <button class="playback" type="button" aria-label="Pause slideshow">Ⅱ</button>
         </div>
+        <a class="gallery-link" href="https://tee84.pixieset.com/samandtolu/" target="_blank" rel="noopener noreferrer">View our photo gallery <span aria-hidden="true">↗</span></a>
       </div>
-      <div class="greeting">
-        <p class="salutation">Welcome to the wedding of</p>
-        <h1 id="couple-names">Tolulope <em>&amp;</em> Samuel</h1>
-        <p class="wedding-date">December 29, 2026 <span aria-hidden="true">✧</span> Webster, Texas</p>
-        <p class="letter">Some of you have known us since we were little. Others have joined us along the way. Thank you for your prayers, your love, and the joy of having you with us as we begin our marriage.</p>
-        <p class="closing">We’re so glad you’re here.</p>
-        <nav class="invitation-links" id="welcome-links" aria-label="Wedding day">
-          <a href="#program">Program of Events</a>
-          <a href="#seating">Find Your Seat</a>
-        </nav>
+      <div class="letter">
+        <h2>To our family <em>&amp; friends,</em></h2>
+        <p>Some of you have known us since we were little. Others have joined us along the way. Today, we get to look around the room and see so many of the people who helped us get here.</p>
+        <p>Thank you for praying for us, cheering us on, and celebrating the start of our marriage with us.</p>
+        <p class="signature">With love, Tolulope &amp; Samuel</p>
       </div>
     </div>
   </section>
@@ -85,10 +101,10 @@
     <svg class="botanical" aria-hidden="true" viewBox="0 0 700 300" fill="none"><g stroke="#ae8eae" stroke-width="1.1"><path d="M55 265C85 155 150 125 238 45M65 235C110 210 137 158 145 98M90 190C82 135 97 84 139 50M75 225C34 187 34 139 51 109"/><path d="M145 98Q106 78 112 42Q147 50 145 98ZM93 183Q51 177 54 144Q92 142 93 183ZM70 237Q27 230 28 193Q61 191 70 237ZM176 106Q168 64 206 58Q216 91 176 106ZM121 164Q153 164 160 129Q128 126 121 164ZM202 79Q204 40 239 34Q240 69 202 79Z"/></g><g stroke="#d6a8b5" stroke-width="1.2"><ellipse cx="78" cy="93" rx="23" ry="31" transform="rotate(-30 78 93)"/><ellipse cx="78" cy="93" rx="23" ry="31" transform="rotate(30 78 93)"/><ellipse cx="78" cy="93" rx="23" ry="31" transform="rotate(90 78 93)"/><circle cx="78" cy="93" r="11"/></g></svg>
     <img class="couple-photo" src="assets/tolulope-samuel.webp" width="1343" height="671" fetchpriority="high" alt="Tolulope and Samuel smiling at each other outdoors">
     <p class="eyebrow">DECEMBER 29, 2026 · WEBSTER, TEXAS</p>
-    <h1 id="page-title">A place for <em>you.</em></h1>
-    <p class="intro">We’re so glad you’re here.<br>Find your table and settle in for a beautiful celebration.</p>
+    <h1 id="page-title">Find your <em>seat</em></h1>
+    <p class="intro">Search for your name or your family’s name.</p>
     <div class="search-panel">
-      <p class="small-title">FIND YOUR SEAT</p>
+      
       <form id="search-form" role="search">
         <label for="guest-name">Your name or family name</label>
         <div class="input-row"><input id="guest-name" type="search" placeholder="e.g. Ibiyemi or Fasan" autocomplete="off" autocapitalize="words" spellcheck="false" maxlength="100" aria-describedby="search-hint"><button class="primary" type="submit">Find my table <span aria-hidden="true">↗</span></button></div>
