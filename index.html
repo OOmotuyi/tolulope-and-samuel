@@ -6,18 +6,36 @@
   <meta name="theme-color" content="#49213f">
   <meta name="robots" content="noindex,nofollow,noarchive">
   <meta name="description" content="View the program and find your table at Tolulope and Samuel's wedding.">
-  <title>Tolulope &amp; Samuel · Wedding Program &amp; Seating</title>
+  <title>Tolulope &amp; Samuel · Our Wedding</title>
   <link rel="icon" href="assets/monogram.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="style.css?v=wedding-1">
+  <link rel="stylesheet" href="style.css?v=welcome-2">
   <script src="config.js" defer></script>
   <script src="snapshot.js?v=seating-20261226-10" defer></script>
   <script src="core.js" defer></script>
-  <script src="app.js?v=wedding-1" defer></script>
+  <script src="app.js?v=welcome-2" defer></script>
 </head>
 <body>
-<a class="skip" href="#event-tabs">Skip to wedding information</a>
-<header class="topbar"><a class="brand" href="./" aria-label="Tolulope and Samuel home">T<span>&amp;</span>S</a><span class="occasion">THE WEDDING OF TOLULOPE &amp; SAMUEL</span><span class="date">12.29.26</span></header>
+<a class="skip" id="skip-details" href="#event-tabs">Skip to wedding information</a>
+<header class="topbar" id="site-header"><a class="brand" href="./" aria-label="Tolulope and Samuel home">T<span>&amp;</span>S</a><span class="occasion">THE WEDDING OF TOLULOPE &amp; SAMUEL</span><span class="date">12.29.26</span></header>
 <main>
+  <section class="invitation" id="invitation" aria-labelledby="couple-names" hidden>
+    <div class="invitation-inner">
+      <div class="portrait">
+        <img width="1343" height="671" src="assets/tolulope-samuel.webp" alt="Tolulope and Samuel smiling at each other" fetchpriority="high">
+      </div>
+      <div class="greeting">
+        <p class="salutation">Welcome to the wedding of</p>
+        <h1 id="couple-names">Tolulope <em>&amp;</em> Samuel</h1>
+        <p class="wedding-date">December 29, 2026 <span aria-hidden="true">✧</span> Webster, Texas</p>
+        <p class="letter">Some of you have known us since we were little. Others have joined us along the way. Thank you for your prayers, your love, and the joy of having you with us as we begin our marriage.</p>
+        <p class="closing">We’re so glad you’re here.</p>
+        <nav class="invitation-links" id="welcome-links" aria-label="Wedding day">
+          <a href="#program">Program of Events</a>
+          <a href="#seating">Find Your Seat</a>
+        </nav>
+      </div>
+    </div>
+  </section>
   <div class="event-tabs" id="event-tabs" role="tablist" aria-label="Wedding information" tabindex="-1">
     <button type="button" role="tab" id="program-tab" aria-controls="program-panel" aria-selected="false" tabindex="-1">Program of Events</button>
     <button type="button" role="tab" id="seating-tab" aria-controls="seating-panel" aria-selected="true">Seating Arrangement</button>
@@ -65,7 +83,7 @@
   <section class="help"><span class="help-symbol" aria-hidden="true">♡</span><h2>A little help finding your place?</h2><p>If your name isn’t listed, try your family name.<br>Our ushers will be happy to help with anything else.</p></section>
   </div>
 </main>
-<footer><p>Tolulope <em>&amp;</em> Samuel</p><span>WITH LOVE, ALWAYS · 29 DECEMBER 2026</span></footer>
+<footer id="site-footer"><p>Tolulope <em>&amp;</em> Samuel</p><span>WITH LOVE, ALWAYS · 29 DECEMBER 2026</span></footer>
 <noscript><p class="noscript">Please enable JavaScript to search the seating chart, or ask an usher for your table.</p></noscript>
 </body>
 </html>

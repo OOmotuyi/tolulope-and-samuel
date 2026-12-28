@@ -55,13 +55,25 @@
 (() => {
   const tabs = [...document.querySelectorAll('.event-tabs [role="tab"]')];
   function renderTab() {
-    const program = location.hash === '#program' || (!location.hash && location.pathname.includes('/tolulope-and-samuel/'));
+    const welcome = !location.hash || location.hash === '#welcome-links';
+    const program = location.hash === "#program" || (location.hash === "#event-tabs" && !document.getElementById("program-panel").hidden);
+    const invitation = document.getElementById('invitation');
+    const leavingWelcome = !invitation.hidden && !welcome;
+    invitation.hidden = !welcome;
+    document.getElementById('site-header').hidden = welcome;
+    document.getElementById('site-footer').hidden = welcome;
+    document.getElementById('event-tabs').hidden = welcome;
+    document.getElementById('skip-details').href = welcome ? '#welcome-links' : '#event-tabs';
     tabs.forEach((tab, index) => {
-      const active = index === (program ? 0 : 1);
+      const active = !welcome && index === (program ? 0 : 1);
       tab.setAttribute('aria-selected', String(active));
       tab.tabIndex = active ? 0 : -1;
       document.getElementById(tab.getAttribute('aria-controls')).hidden = !active;
     });
+    if (leavingWelcome) {
+      window.scrollTo({top:0,behavior:'instant'});
+      tabs[program ? 0 : 1].focus({preventScroll:true});
+    }
     if (/^#table-\d+$/.test(location.hash)) {
       if (document.getElementById('chart-section').hidden) document.getElementById('browse').click();
       document.getElementById(location.hash.slice(1))?.scrollIntoView();
