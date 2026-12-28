@@ -13,6 +13,10 @@
     return portrait;
   });
   const motion = matchMedia('(prefers-reduced-motion: reduce)');
+  const film = document.querySelector('.film');
+  const filmPlay = document.querySelector('.film-play');
+  const program = document.getElementById('program-panel');
+  let filmPlaying = !motion.matches;
   let dragged = false;
   let index = 0, playing = !motion.matches, timer, start;
   const markers = slides.map((slide, i) => {
@@ -29,7 +33,11 @@
       button.textContent = playing ? 'Ⅱ' : '▶';
       button.setAttribute('aria-label', playing ? 'Pause slideshow' : 'Play slideshow');
     });
-    if (playing && !document.getElementById('photo-viewer').open && !document.hidden && !document.getElementById('invitation').hidden) {
+    filmPlay.textContent = filmPlaying ? 'Ⅱ  Pause slideshow' : '▶  Play slideshow';
+    if (document.hidden || document.getElementById('photo-viewer').open) return;
+    if (!program.hidden && filmPlaying) {
+      timer = setTimeout(() => moveFilm(1), 5000);
+    } else if (playing && !document.getElementById('invitation').hidden) {
       timer = setTimeout(() => show(index+1), 5000);
     }
   }
@@ -74,7 +82,7 @@
       else schedule();
     });
   });
-  motion.addEventListener('change', () => { if (motion.matches) playing=false; schedule(); });
+  motion.addEventListener('change', () => { if (motion.matches) playing=filmPlaying=false; schedule(); });
   document.addEventListener('visibilitychange',schedule);
   show(0);
   const viewer = document.getElementById('photo-viewer');
@@ -110,13 +118,19 @@
     firstX=undefined;
   });
   window.addEventListener('hashchange',()=>{ if(viewer.open) viewer.close(); schedule(); });
-  const film=document.querySelector('.film');
+  function moveFilm(direction) {
+    const max = film.scrollWidth - film.clientWidth;
+    const step = film.firstElementChild.offsetWidth + 12;
+    if (direction > 0) film.scrollLeft = film.scrollLeft >= max - 2 ? 0 : film.scrollLeft + step;
+    else film.scrollLeft = film.scrollLeft <= 2 ? max : film.scrollLeft - step;
+    schedule();
+  }
+  filmPlay.addEventListener('click', () => {
+    filmPlaying = !filmPlaying;
+    schedule();
+  });
+  film.addEventListener('scroll', schedule, {passive:true});
   document.querySelectorAll('.memories > button').forEach((button,i) => {
-    button.addEventListener('click', () => {
-      const max=film.scrollWidth-film.clientWidth;
-      const step=film.firstElementChild.offsetWidth+12;
-      film.scrollLeft=i ? (film.scrollLeft>=max-2 ? 0 : film.scrollLeft+step) :
-        (film.scrollLeft<=2 ? max : film.scrollLeft-step);
-    });
+    button.addEventListener('click', () => moveFilm(i ? 1 : -1));
   });
 })();

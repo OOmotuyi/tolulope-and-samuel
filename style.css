@@ -285,3 +285,5 @@ body:has(#photo-viewer[open]){overflow:hidden}
   .salutation{font-size:10px;letter-spacing:.1em}
   .invitation-links a span{display:none}
 }
+.film-play{margin:14px auto 0;min-height:44px;padding:8px 18px;background:var(--paper);color:var(--plum);font-size:14px;border:1px solid #c6a6bb;border-radius:24px}
+@media print{.film-play{display:none}}
