@@ -161,3 +161,39 @@
  @keyframes arrive{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
 }
 @media print{.memories,.album-controls{display:none}}
+
+/* Full-resolution portraits */
+.hero-photo img{aspect-ratio:3/2;object-fit:contain}
+.portrait-open{display:block;width:100%;border:0;background:none;padding:0;cursor:zoom-in;position:relative}
+.portrait-open span{position:absolute;right:12px;bottom:12px;border:1px solid #fff9;border-radius:50%;background:#27152796;color:white;font:24px/38px var(--sans);width:40px;height:40px}
+.album .photo-stage{display:block;width:100%;height:clamp(250px,24vw,330px);border-radius:0;cursor:zoom-in}
+.photo-stage img{aspect-ratio:2/3;width:min(14.3vw,183px);object-fit:cover;object-position:50% 37%}
+.photo-stage img[src*="7848"]{object-fit:contain;background:#fff}
+.album-controls{gap:1px}
+.markers button{width:clamp(18px,2.2vw,25px)}
+.memories{max-width:750px}
+.film .film-photo{width:calc((100% - 24px)/3);height:auto;flex:none;aspect-ratio:2/3;scroll-snap-align:start;border-radius:2px;cursor:zoom-in}
+.film .film-photo img{display:block;width:100%;max-width:none;height:100%;object-fit:cover;object-position:50% 36%}
+.film .film-photo img[src*="7848"]{object-fit:contain;background:#fffcfa}
+.welcome .couple-photo{height:auto;max-width:360px}
+#photo-viewer{padding:0;border:none;max-width:none;max-height:none;width:100%;height:100%;height:100dvh;background:#1e101c;color:var(--cream)}
+#photo-viewer[open]{display:grid;grid-template-rows: minmax(0,1fr) auto;justify-items:center;align-items:center;padding: max(50px,env(safe-area-inset-top)) 10px max(12px,env(safe-area-inset-bottom))}
+#photo-viewer::backdrop{background:#1e101c}
+body:has(#photo-viewer[open]){overflow:hidden}
+#photo-viewer img{max-width:100%;max-height:100%;object-fit:contain;min-height:0;min-width:0}
+#photo-viewer button{border:none;background:none;color:inherit;font:32px/1 var(--serif);width:50px;height:50px}
+.viewer-close{position:absolute;top:env(safe-area-inset-top,0px);right:10px}
+.viewer-controls{display:flex;align-items:center;gap:25px}
+.viewer-controls span{font:14px var(--sans);letter-spacing:.14em}
+@media(max-width:950px){
+ .photo-stage img{width:min(29vw,184px)}
+ .album .photo-stage{height:clamp(190px,53vw,326px)}
+ .markers button{width:clamp(18px,5.4vw,25px)}
+}
+@media(max-width:560px){
+ .film .film-photo{width:calc((100% - 12px)/2)}
+ .memories{max-width:100%}
+ .welcome .couple-photo{max-width:min(295px,100%)}
+ .hero-photo img{aspect-ratio:3/2}
+ .album-controls>button{width:36px}
+}

@@ -9,12 +9,12 @@
   <title>Tolulope &amp; Samuel · Our Wedding</title>
   <link rel="icon" href="assets/monogram.svg" type="image/svg+xml">
   <link rel="preload" href="assets/fonts/regular.woff" as="font" type="font/woff" crossorigin>
-  <link rel="stylesheet" href="style.css?v=pearl-3">
+  <link rel="stylesheet" href="style.css?v=portraits-8">
   <script src="config.js" defer></script>
-  <script src="snapshot.js?v=seating-20261228-2" defer></script>
+  <script src="snapshot.js?v=seating-20261228-3" defer></script>
   <script src="core.js?v=20261228-1" defer></script>
-  <script src="app.js?v=pearl-3" defer></script>
-  <script src="gallery.js?v=pearl-3" defer></script>
+  <script src="app.js?v=portraits-8" defer></script>
+  <script src="gallery.js?v=portraits-8" defer></script>
 </head>
 <body>
 <a class="skip" id="skip-details" href="#event-tabs">Skip to wedding information</a>
@@ -28,7 +28,7 @@
     </div>
     <div class="vows">
       <div class="hero-photo">
-        <img width="1343" height="671" src="assets/tolulope-samuel.webp" fetchpriority="high" alt="Tolulope and Samuel smiling at one another outdoors">
+        <button class="portrait-open" type="button" aria-label="Open full photo gallery"><img src="assets/tee-7848.webp" alt="Samuel and Tolulope laughing together in the garden" width="2048" height="1365" fetchpriority="high"><span aria-hidden="true">⤢</span></button>
         <i class="spark s1" aria-hidden="true"></i><i class="spark s2" aria-hidden="true"></i>
       </div>
       <div class="greeting">
@@ -43,12 +43,16 @@
     </div>
     <div class="keepsake">
       <div class="album" role="region" aria-roledescription="carousel" aria-label="Our photographs">
-        <div class="photo-stage" tabindex="0" aria-label="Use the left and right arrows to browse our photos">
-          <img src="assets/portrait-1.webp" alt="Samuel turns to Tolulope as she smiles with her hands on her cheeks" class="current">
-          <img src="assets/portrait-3.webp" alt="Tolulope looks up at Samuel as he embraces her" aria-hidden="true">
-          <img src="assets/portrait-2.webp" alt="The couple holding hands beside the lake" aria-hidden="true">
-          <img src="assets/portrait-4.webp" alt="Samuel and Tolulope relaxing together in navy armchairs" aria-hidden="true">
-        </div>
+        <button type="button" class="photo-stage" aria-label="Open this photo full screen">
+          <img src="assets/tee-8051.webp" alt="Holding hands beneath a canopy of red flowers" class="current" loading="lazy">
+          <img src="assets/tee-7812.webp" alt="Tolulope and Samuel holding hands beneath the trees" aria-hidden="true" loading="lazy">
+          <img src="assets/tee-7949.webp" alt="The couple by the fountain between white columns" aria-hidden="true" loading="lazy">
+          <img src="assets/tee-7802.webp" alt="Tolulope and Samuel leaning over the water together" aria-hidden="true" loading="lazy">
+          <img src="assets/tee-8079.webp" alt="The couple smiling beside the stone colonnade" aria-hidden="true" loading="lazy">
+          <img src="assets/tee-7975.webp" alt="A black and white portrait across the fountain" aria-hidden="true" loading="lazy">
+          <img src="assets/tee-8083.webp" alt="Sharing a quiet moment in the afternoon sun" aria-hidden="true" loading="lazy">
+          <img src="assets/tee-7848.webp" alt="Samuel and Tolulope laughing together in the garden" aria-hidden="true" loading="lazy">
+        </button>
         <div class="album-controls">
           <button type="button" data-step="-1" aria-label="Previous photograph">←</button>
           <div class="markers" aria-label="Choose a photograph"></div>
@@ -88,18 +92,22 @@
     <div class="memories" aria-label="More photos of Tolulope and Samuel" role="region" aria-roledescription="carousel">
       <button type="button" aria-label="Previous photos">←</button>
       <div class="film" tabindex="0" aria-label="Scroll through our photos">
-        <img src="assets/portrait-2.webp" loading="lazy" alt="Holding hands by the water">
-        <img src="assets/portrait-1.webp" loading="lazy" alt="Sharing a smile">
-        <img src="assets/portrait-4.webp" loading="lazy" alt="Together in blue armchairs">
-        <img src="assets/portrait-3.webp" loading="lazy" alt="A joyful embrace">
-      </div>
+        <button class="film-photo" type="button" aria-label="Enlarge photo 1"><img src="assets/tee-7812.webp" alt="Tolulope and Samuel holding hands beneath the trees" loading="lazy"></button>
+        <button class="film-photo" type="button" aria-label="Enlarge photo 2"><img src="assets/tee-8079.webp" alt="The couple smiling beside the stone colonnade" loading="lazy"></button>
+        <button class="film-photo" type="button" aria-label="Enlarge photo 3"><img src="assets/tee-7975.webp" alt="A black and white portrait across the fountain" loading="lazy"></button>
+        <button class="film-photo" type="button" aria-label="Enlarge photo 4"><img src="assets/tee-8051.webp" alt="Holding hands beneath a canopy of red flowers" loading="lazy"></button>
+        <button class="film-photo" type="button" aria-label="Enlarge photo 5"><img src="assets/tee-7802.webp" alt="Tolulope and Samuel leaning over the water together" loading="lazy"></button>
+        <button class="film-photo" type="button" aria-label="Enlarge photo 6"><img src="assets/tee-7949.webp" alt="The couple by the fountain between white columns" loading="lazy"></button>
+        <button class="film-photo" type="button" aria-label="Enlarge photo 7"><img src="assets/tee-8083.webp" alt="Sharing a quiet moment in the afternoon sun" loading="lazy"></button>
+        <button class="film-photo" type="button" aria-label="Enlarge photo 8"><img src="assets/tee-7848.webp" alt="Samuel and Tolulope laughing together in the garden" loading="lazy"></button>
+              </div>
       <button type="button" aria-label="Next photos">→</button>
     </div>
   </section>
   <div id="seating-panel" role="tabpanel" aria-labelledby="seating-tab">
   <section class="welcome" aria-labelledby="page-title">
     <svg class="botanical" aria-hidden="true" viewBox="0 0 700 300" fill="none"><g stroke="#ae8eae" stroke-width="1.1"><path d="M55 265C85 155 150 125 238 45M65 235C110 210 137 158 145 98M90 190C82 135 97 84 139 50M75 225C34 187 34 139 51 109"/><path d="M145 98Q106 78 112 42Q147 50 145 98ZM93 183Q51 177 54 144Q92 142 93 183ZM70 237Q27 230 28 193Q61 191 70 237ZM176 106Q168 64 206 58Q216 91 176 106ZM121 164Q153 164 160 129Q128 126 121 164ZM202 79Q204 40 239 34Q240 69 202 79Z"/></g><g stroke="#d6a8b5" stroke-width="1.2"><ellipse cx="78" cy="93" rx="23" ry="31" transform="rotate(-30 78 93)"/><ellipse cx="78" cy="93" rx="23" ry="31" transform="rotate(30 78 93)"/><ellipse cx="78" cy="93" rx="23" ry="31" transform="rotate(90 78 93)"/><circle cx="78" cy="93" r="11"/></g></svg>
-    <img class="couple-photo" src="assets/tolulope-samuel.webp" width="1343" height="671" fetchpriority="high" alt="Tolulope and Samuel smiling at each other outdoors">
+    <img src="assets/tee-7848.webp" alt="Samuel and Tolulope laughing together in the garden" class="couple-photo" width="2048" height="1365" fetchpriority="high">
     <p class="eyebrow">DECEMBER 29, 2026 · WEBSTER, TEXAS</p>
     <h1 id="page-title">Find your <em>seat</em></h1>
     <p class="intro">Search for your name or your family’s name.</p>
@@ -122,6 +130,15 @@
   <section class="help"><span class="help-symbol" aria-hidden="true">♡</span><h2>A little help finding your place?</h2><p>If your name isn’t listed, try your family name.<br>Our ushers will be happy to help with anything else.</p></section>
   </div>
 </main>
+<dialog id="photo-viewer" aria-label="Tolulope and Samuel’s photographs">
+  <button class="viewer-close" type="button" aria-label="Close gallery" autofocus>×</button>
+  <img alt="">
+  <div class="viewer-controls">
+    <button type="button" aria-label="Previous photo">←</button>
+    <span aria-live="polite"></span>
+    <button type="button" aria-label="Next photo">→</button>
+  </div>
+</dialog>
 <footer id="site-footer"><p>Tolulope <em>&amp;</em> Samuel</p><span>WITH LOVE, ALWAYS · 29 DECEMBER 2026</span></footer>
 <noscript><p class="noscript">Please enable JavaScript to search the seating chart, or ask an usher for your table.</p></noscript>
 </body>
