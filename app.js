@@ -120,3 +120,11 @@
   window.addEventListener('hashchange', renderTab);
   renderTab();
 })();
+
+document.querySelectorAll('.program-jump button').forEach(button => {
+  button.addEventListener('click', () => {
+    const section = document.getElementById(button.dataset.jump);
+    section.focus({preventScroll:true});
+    section.scrollIntoView({block:'start'});
+  });
+});

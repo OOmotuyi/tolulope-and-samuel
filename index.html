@@ -9,11 +9,11 @@
   <title>Tolulope &amp; Samuel · Our Wedding</title>
   <link rel="icon" href="assets/monogram.svg" type="image/svg+xml">
   <link rel="preload" href="assets/fonts/regular.woff" as="font" type="font/woff" crossorigin>
-  <link rel="stylesheet" href="style.css?v=auto-2">
+  <link rel="stylesheet" href="style.css?v=service-1">
   <script src="config.js" defer></script>
   <script src="snapshot.js?v=seating-20261228-10" defer></script>
   <script src="core.js?v=20261228-3" defer></script>
-  <script src="app.js?v=mobile-1" defer></script>
+  <script src="app.js?v=service-1" defer></script>
   <script src="gallery.js?v=auto-2" defer></script>
 </head>
 <body>
@@ -75,20 +75,61 @@
     <button type="button" role="tab" id="seating-tab" aria-controls="seating-panel" aria-selected="true">Seating Arrangement</button>
   </div>
   <section id="program-panel" role="tabpanel" aria-labelledby="program-tab" tabindex="0" hidden>
-    <div class="program-heading">
-      <p class="eyebrow">TUESDAY · DECEMBER 29, 2026</p>
-      <h1>Program of <em>Events</em></h1>
-      <p class="venue">The Pearl Event Center</p>
-      <p class="address">951 Tristar Dr, Webster, Texas 77598</p>
+    <div class="program-cover">
+      <img src="assets/tee-7848.webp" alt="Tolulope and Samuel laughing in the garden" width="2048" height="1365">
+      <div class="program-heading">
+        <p class="couple-line">Tolulope &amp; Samuel</p>
+        <p class="eyebrow">TUESDAY · DECEMBER 29, 2026</p>
+        <h1>Program of <em>Events</em></h1>
+        <p class="venue">The Pearl Event Center</p>
+        <p class="address">951 Tristar Dr, Webster, Texas 77598</p>
+      </div>
     </div>
-    <ol class="timeline" aria-label="Wedding day schedule, local time">
-      <li><time datetime="13:00">1:00 PM</time><span>Ceremony</span></li>
-      <li><time datetime="14:00">2:00 PM</time><span>Ceremony ends</span></li>
-      <li><time datetime="14:15">2:15 PM</time><span>Cocktail hour begins</span></li>
-      <li><time datetime="15:00">3:00 PM</time><span>Reception begins</span></li>
-      <li><time datetime="15:40">3:40 PM</time><span>Cake cutting</span></li>
-      <li><time datetime="15:45">3:45 PM</time><span>Dinner begins</span></li>
-    </ol>
+    <nav class="program-jump" aria-label="Jump to a section">
+      <button type="button" data-jump="service">Service ↓</button>
+      <button type="button" data-jump="reception">Reception ↓</button>
+    </nav>
+    <section class="day-book" id="service" tabindex="-1" aria-labelledby="service-title">
+      <time datetime="13:00">1:00 PM</time>
+      <h2 id="service-title">Order of Service</h2>
+      <ol class="order" role="list">
+        <li><span>Opening prayer</span></li>
+        <li><details><summary><span>Processional song</span></summary>
+         <div class="verses"><h3>Jesus, Your Love</h3><ol class="song-order"><li>Verse 1</li><li>Verse 2</li><li>Chorus</li><li>Verse 3</li><li>Chorus</li><li>Bridge</li></ol></div></details></li>
+        <li><span>Bible reading</span></li>
+        <li><span>Exchange of marital vows</span></li>
+        <li><span>Exchange of rings</span></li>
+        <li><span>Presentation of the couple</span></li>
+        <li><span>Sermon</span></li>
+        <li><span>Blessing of the couple</span></li>
+        <li><details><summary><span>Recessional song</span></summary>
+         <div class="verses"><h3>In Christ Alone</h3><ol class="song-order"><li>Verse 1</li><li>Verse 2</li><li>Verse 3</li><li>Verse 4</li></ol></div></details></li>
+        <li><span>Announcements</span></li>
+      </ol>
+    </section>
+    <div class="interlude">
+      <div><time datetime="14:00">2:00 PM</time>Ceremony ends</div>
+      <div><time datetime="14:15">2:15 PM</time>Cocktail hour</div>
+    </div>
+    <section class="day-book" id="reception" tabindex="-1" aria-labelledby="reception-title">
+      <time datetime="15:00">3:00 PM</time>
+      <h2 id="reception-title">Order of Reception</h2>
+      <ol class="order" role="list">
+        <li><span>Introductions and greetings</span></li>
+        <li><span>Wedding party dance</span></li>
+        <li><span>Newlyweds’ entrance dance</span></li>
+        <li><span>Couple’s first dance</span></li>
+        <li><span>Games</span></li>
+        <li><span>Father–daughter dance</span></li>
+        <li><span>Couple’s dance with the pastors</span></li>
+        <li><span>Cake cutting <time datetime="15:40">3:40 PM</time></span></li>
+        <li><span>Dinner <time datetime="15:45">3:45 PM</time></span></li>
+        <li><span>Chairman’s speech and toast</span></li>
+        <li><span>Bouquet toss</span></li>
+        <li><span>Vote of thanks</span></li>
+        <li><span>Dance, dance, dance</span></li>
+      </ol>
+    </section>
     <a class="seat-link" href="#seating">Find your seat <span aria-hidden="true">→</span></a>
     <div class="memories" aria-label="More photos of Tolulope and Samuel" role="region" aria-roledescription="carousel">
       <button type="button" aria-label="Previous photos">←</button>

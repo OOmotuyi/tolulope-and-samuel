@@ -287,3 +287,63 @@ body:has(#photo-viewer[open]){overflow:hidden}
 }
 .film-play{margin:14px auto 0;min-height:44px;padding:8px 18px;background:var(--paper);color:var(--plum);font-size:14px;border:1px solid #c6a6bb;border-radius:24px}
 @media print{.film-play{display:none}}
+
+/* Wedding programme */
+#program-panel{padding-inline:clamp(12px,3vw,40px)}
+.program-cover,.day-book,.interlude{max-width:940px;margin-inline:auto}
+.program-cover{display:grid;grid-template-columns:40% 1fr;align-items:center;background:var(--wine);color:var(--cream);position:relative;isolation:isolate}
+.program-cover:after{content:"";position:absolute;inset:8px;border:1px solid #efccb08c;pointer-events:none}
+.program-cover img{width:100%;height:100%;min-height:320px;max-height:410px;object-fit:cover;object-position:50% 34%}
+.program-heading{padding:32px 16px}
+.program-heading h1,.program-heading .venue{color:var(--cream)}
+.program-heading .eyebrow,.program-heading h1 em,.program-heading .address{color:var(--gold)}
+.program-heading .address{font-size:14px;line-height:1.55}
+.program-heading h1{font-size:clamp(36px,5.2vw,66px);line-height:1.05;margin:18px 0 24px}
+.program-heading h1 em{display:block}
+.program-heading .couple-line{font:italic 24px var(--display);color:var(--gold);margin:0 0 18px}
+.program-jump{display:flex;justify-content:center;gap:8px;margin:16px auto 20px}
+.program-jump button{background:#fff9;border:1px solid #d8bbc8;border-radius:24px;min-height:46px;padding:8px 18px;color:var(--plum);font-size:15px}
+.program-jump button:hover{background:white}
+.day-book{background:#fffdfb;border:1px solid #e2ccbf;box-shadow:0 12px 34px #49213f09;padding:clamp(18px,4vw,48px);color:var(--plum);position:relative}
+.day-book:before{content:"";position:absolute;top:8px;right:8px;width:20%;height:105px;background:url(assets/sprig.svg) center/contain no-repeat;filter:sepia(1) brightness(.7);opacity:.44;pointer-events:none}
+.day-book h2{font:clamp(30px,4.5vw,48px)/1.15 var(--display);margin:8px 0 20px}
+.day-book time,.interlude time{font:600 14px var(--sans);letter-spacing:.08em;color:#84485e}
+.order{list-style:none;margin:0 auto;padding:0;text-align:left;max-width:660px;counter-reset:event}
+.order>li{counter-increment:event;display:grid;grid-template-columns:2.2rem minmax(0,1fr);border-top:1px solid #ebdeda;align-items:baseline;font:clamp(20px,2.8vw,26px)/1.3 var(--display);padding:13px 0}
+.order>li:before{content:counter(event,decimal-leading-zero);font:500 13px var(--sans);color:#8a5a48}
+.order time{margin-left:10px;display:inline-block;white-space:nowrap}
+.order details{min-width:0}
+.order summary{display:flex;align-items:center;gap:6px;flex-wrap:wrap;justify-content:space-between;list-style:none;cursor:pointer;min-height:48px}
+.order summary::-webkit-details-marker{display:none}
+.order summary:focus-visible{outline:2px solid var(--mauve);outline-offset:4px}
+.order summary small{display:block;color:#78425b;font:500 14px/1.5 var(--sans)}
+.order summary:after{content:'Show song  ＋';font:600 13px var(--sans);background:#f6e9ed;color:#652b49;border-radius:24px;padding:11px 14px}
+.order details[open] summary:after{content:'Hide song  −';background:var(--plum);color:white}
+.verses{margin:16px 0 0;padding:4px 16px 16px;background:#fbf4f2;font:17px/1.6 var(--sans);color:var(--ink);overflow-wrap:anywhere}
+.verses h3{font:italic 26px var(--display);color:var(--plum);margin:18px 0 6px}
+.verses p{margin:0}
+.interlude{display:flex;justify-content:center;gap:8%;padding:22px 0;color:var(--plum);font:21px var(--display)}
+.interlude time{display:block;margin-bottom:4px}
+.day-book+.seat-link{margin-top:26px}
+@media(max-width:650px){
+ .program-cover{display:block}
+ .program-cover img{display:block;min-height:0;height:clamp(140px,46vw,230px);object-position:50% 32%}
+ .program-heading{padding:16px 14px 24px}
+ .program-heading h1{margin:8px 0 12px;font-size:clamp(30px,8.4vw,42px)}
+ .program-heading h1 em{display:inline}
+ .program-heading .eyebrow{font-size:10px;letter-spacing:1px}
+ .program-heading .couple-line{font-size:20px;margin-bottom:10px}
+ .program-heading .venue{font-size:18px}
+ .program-heading .address{font-size:13px}
+ .program-jump button{font-size:14px;padding:6px 12px}
+ .day-book{padding:22px 14px 10px}
+ .day-book:before{width:12%;height:44px}
+ .order>li{grid-template-columns:28px minmax(0,1fr)}
+ .verses{margin-left:-28px;padding-inline:12px;font-size:16px}
+ .interlude{font-size:18px}
+}
+
+.song-order{margin:10px 0 0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:6px 10px;font:500 15px/1.7 var(--sans)}
+.song-order li:not(:last-child):after{content:" →";color:#864162;margin-left:6px}
+.day-book:focus{outline:none}
+.order summary:after{white-space:nowrap}
