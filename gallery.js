@@ -3,6 +3,15 @@
   const stage = album.querySelector('.photo-stage');
   const slides = Array.from(stage.querySelectorAll('img'));
   const playback = album.querySelector('.playback');
+  const hero = document.querySelector('.portrait-open');
+  const heroPlay = document.querySelector('.hero-play');
+  const portraits = slides.map((slide,i) => {
+    if (i === slides.length-1) return hero.querySelector('img');
+    const portrait = slide.cloneNode(false);
+    portrait.className = '';
+    hero.append(portrait);
+    return portrait;
+  });
   const motion = matchMedia('(prefers-reduced-motion: reduce)');
   let dragged = false;
   let index = 0, playing = !motion.matches, timer, start;
@@ -16,10 +25,12 @@
   });
   function schedule() {
     clearTimeout(timer);
-    playback.textContent = playing ? 'Ⅱ' : '▶';
-    playback.setAttribute('aria-label', playing ? 'Pause slideshow' : 'Play slideshow');
+    [playback,heroPlay].forEach(button => {
+      button.textContent = playing ? 'Ⅱ' : '▶';
+      button.setAttribute('aria-label', playing ? 'Pause slideshow' : 'Play slideshow');
+    });
     if (playing && !document.getElementById('photo-viewer').open && !document.hidden && !document.getElementById('invitation').hidden) {
-      timer = setTimeout(() => show(index+1), 5500);
+      timer = setTimeout(() => show(index+1), 5000);
     }
   }
   function show(n, manual=false) {
@@ -27,6 +38,9 @@
     index = (n + slides.length) % slides.length;
     slides.forEach((slide,i) => {
       const offset = (i-index+slides.length) % slides.length;
+      const featured = offset === slides.length-1;
+      portraits[i].classList.toggle('featured', featured);
+      portraits[i].setAttribute('aria-hidden', String(!featured));
       slide.classList.toggle('current', offset === 0);
       slide.setAttribute('data-place', offset === 1 ? 'right' : offset === slides.length-1 ? 'left' : 'back');
       slide.setAttribute('aria-hidden', String(i !== index));
@@ -36,27 +50,29 @@
   }
   album.querySelectorAll('[data-step]').forEach(btn =>
     btn.addEventListener('click', () => show(index + Number(btn.dataset.step), true)));
-  playback.addEventListener('click', () => { playing = !playing; schedule(); });
-  album.addEventListener('keydown', e => {
+  [playback,heroPlay].forEach(button => button.addEventListener('click', () => { playing = !playing; schedule(); }));
+  [album,hero].forEach(panel => panel.addEventListener('keydown', e => {
     if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
       e.preventDefault(); show(index + (e.key === 'ArrowRight' ? 1 : -1), true);
     }
-  });
-  stage.addEventListener('pointerdown', e => {
-    if (!e.isPrimary) return;
-    stage.setPointerCapture(e.pointerId);
-    dragged = false;
-    start = e.clientX;
-    clearTimeout(timer);
-  });
-  stage.addEventListener('pointercancel', () => { start=undefined; schedule(); });
-  stage.addEventListener('pointerup', e => {
-    if (start === undefined || !e.isPrimary) return;
-    const dx = e.clientX-start;
-    start = undefined;
-    dragged = Math.abs(dx)>12;
-    if (Math.abs(dx)>35) show(index + (dx<0 ? 1 : -1),true);
-    else schedule();
+  }));
+  [stage,hero].forEach(surface => {
+    surface.addEventListener('pointerdown', e => {
+      if (!e.isPrimary) return;
+      surface.setPointerCapture(e.pointerId);
+      dragged = false;
+      start = e.clientX;
+      clearTimeout(timer);
+    });
+    surface.addEventListener('pointercancel', () => { start=undefined; schedule(); });
+    surface.addEventListener('pointerup', e => {
+      if (start === undefined || !e.isPrimary) return;
+      const dx = e.clientX-start;
+      start = undefined;
+      dragged = Math.abs(dx)>12;
+      if (Math.abs(dx)>35) show(index + (dx<0 ? 1 : -1),surface === stage);
+      else schedule();
+    });
   });
   motion.addEventListener('change', () => { if (motion.matches) playing=false; schedule(); });
   document.addEventListener('visibilitychange',schedule);
@@ -76,7 +92,7 @@
     display(slides.findIndex(slide => slide.src===img.src));
     viewer.showModal();
   }
-  document.querySelector('.portrait-open').addEventListener('click',e=>openPhoto(e.currentTarget.querySelector('img')));
+  hero.addEventListener('click',e=>{ if(!dragged || !e.detail) openPhoto(portraits[(index+slides.length-1)%slides.length]); });
   stage.addEventListener('click',e=>{ if(!dragged || !e.detail) openPhoto(slides[index]); });
   document.querySelectorAll('.film-photo').forEach(btn=>btn.addEventListener('click',()=>openPhoto(btn.querySelector('img'))));
   viewer.querySelector('.viewer-close').addEventListener('click',()=>viewer.close());
