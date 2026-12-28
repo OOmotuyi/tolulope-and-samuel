@@ -8,11 +8,12 @@
   <meta name="description" content="View the program and find your table at Tolulope and Samuel's wedding.">
   <title>Tolulope &amp; Samuel · Our Wedding</title>
   <link rel="icon" href="assets/monogram.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="style.css?v=welcome-2">
+  <link rel="stylesheet" href="style.css?v=gallery-1">
   <script src="config.js" defer></script>
-  <script src="snapshot.js?v=seating-20261226-10" defer></script>
-  <script src="core.js" defer></script>
-  <script src="app.js?v=welcome-2" defer></script>
+  <script src="snapshot.js?v=seating-20261228-1" defer></script>
+  <script src="core.js?v=20261228-1" defer></script>
+  <script src="app.js?v=gallery-1" defer></script>
+  <script src="gallery.js?v=1" defer></script>
 </head>
 <body>
 <a class="skip" id="skip-details" href="#event-tabs">Skip to wedding information</a>
@@ -20,8 +21,20 @@
 <main>
   <section class="invitation" id="invitation" aria-labelledby="couple-names" hidden>
     <div class="invitation-inner">
-      <div class="portrait">
-        <img width="1343" height="671" src="assets/tolulope-samuel.webp" alt="Tolulope and Samuel smiling at each other" fetchpriority="high">
+      <div class="album" role="region" aria-roledescription="carousel" aria-label="Tolulope and Samuel">
+        <div class="photo-stage" tabindex="0" aria-label="Wedding portraits. Use the left and right arrows to browse.">
+          <img src="assets/portrait-1.webp" alt="Samuel turns to Tolulope as she smiles with her hands on her cheeks" class="current" fetchpriority="high">
+          <img src="assets/portrait-3.webp" alt="Tolulope looks up at Samuel as he embraces her" aria-hidden="true">
+          <img src="assets/portrait-2.webp" alt="The couple holding hands beside the lake" aria-hidden="true">
+          <img src="assets/portrait-4.webp" alt="Samuel and Tolulope relaxing together in navy armchairs" aria-hidden="true">
+          <img class="panorama" src="assets/tolulope-samuel.webp" alt="Tolulope and Samuel smiling at one another outdoors" aria-hidden="true">
+        </div>
+        <div class="album-controls">
+          <button type="button" data-step="-1" aria-label="Previous photograph">←</button>
+          <div class="markers" aria-label="Choose a photograph"></div>
+          <button type="button" data-step="1" aria-label="Next photograph">→</button>
+          <button class="playback" type="button" aria-label="Pause slideshow">Ⅱ</button>
+        </div>
       </div>
       <div class="greeting">
         <p class="salutation">Welcome to the wedding of</p>
@@ -56,6 +69,16 @@
       <li><time datetime="15:45">3:45 PM</time><span>Dinner begins</span></li>
     </ol>
     <a class="seat-link" href="#seating">Find your seat <span aria-hidden="true">→</span></a>
+    <div class="memories" aria-label="More photos of Tolulope and Samuel" role="region" aria-roledescription="carousel">
+      <button type="button" aria-label="Previous photos">←</button>
+      <div class="film" tabindex="0" aria-label="Scroll through our photos">
+        <img src="assets/portrait-2.webp" loading="lazy" alt="Holding hands by the water">
+        <img src="assets/portrait-1.webp" loading="lazy" alt="Sharing a smile">
+        <img src="assets/portrait-4.webp" loading="lazy" alt="Together in blue armchairs">
+        <img src="assets/portrait-3.webp" loading="lazy" alt="A joyful embrace">
+      </div>
+      <button type="button" aria-label="Next photos">→</button>
+    </div>
   </section>
   <div id="seating-panel" role="tabpanel" aria-labelledby="seating-tab">
   <section class="welcome" aria-labelledby="page-title">

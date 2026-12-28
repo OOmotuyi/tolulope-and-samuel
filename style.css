@@ -62,8 +62,6 @@
   outline:1px solid #dcc8d789;outline-offset:5px;pointer-events:none;
 }
 .invitation-inner {width:min(100%,1160px);display:grid;align-items:center;gap:clamp(28px,4vw,62px);grid-template-columns:1.06fr 1fr}
-.portrait {border-radius:48% 48% 5px 5px / 14% 14% 5px 5px;outline:1px solid #b68797;outline-offset:7px;box-shadow:0 22px 45px #49213f19}
-.portrait img {display:block;width:100%;height:auto;border-radius:inherit}
 .salutation {margin:0;color:#815478;font:italic clamp(21px,2vw,28px)/1.25 var(--serif)}
 #couple-names {margin:14px 0 18px;letter-spacing:-.055em;font:normal clamp(44px,5.2vw,69px)/1.06 var(--serif)}
 #couple-names em {color:#996785;font-size:.86em}
@@ -77,7 +75,7 @@
 .invitation-links a:hover {background:#765170;color:white}
 @media(max-width:950px){
   .invitation-inner{grid-template-columns:minmax(0,1fr);max-width:550px;gap:34px}
-  .portrait{width:min(100%,500px);margin:auto}
+  
   #couple-names{font-size:clamp(30px,9.6vw,56px);margin:10px 0 14px}
   .letter{font-size:clamp(16px,4.3vw,18px);margin:18px auto 10px;line-height:1.42}
   .closing{font-size:22px;margin-bottom:22px}
@@ -85,4 +83,39 @@
   .invitation-links a{font-size:clamp(12px,3.4vw,15px);display:grid;place-items:center;padding:13px 4px;min-height:48px}
   .wedding-date{letter-spacing:.09em}
 }
-@media(max-width:420px){.invitation{padding:36px 26px}.invitation:before{inset:11px}.portrait{outline-offset:4px}}
+@media(max-width:420px){.invitation{padding:36px 26px}.invitation:before{inset:11px}}
+/* Portrait album */
+.album {width:min(100%,420px);margin:0 auto;position:relative;min-width:0}
+.photo-stage {position:relative;aspect-ratio:1;isolation:isolate;touch-action:pan-y pinch-zoom;overflow:hidden;border-radius:48% 48% 3px 3px / 14% 14% 3px 3px;outline:1px solid #ae8098;outline-offset:6px;background:#f8eef2;box-shadow:0 16px 38px #49213f1a}
+.photo-stage:focus-visible,.film:focus-visible{outline:2px solid var(--plum)}
+.photo-stage img {position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;pointer-events:none;user-select:none}
+.photo-stage img.current{opacity:1;z-index:1}
+.photo-stage .panorama{object-fit:contain;background:linear-gradient(150deg,#efe2e9,#fffcf8 46%,#e5d4e2)}
+.album-controls,.markers,.memories{display:flex;align-items:center;justify-content:center}
+.album-controls{margin:15px auto 0;position:relative;gap:4px}
+.album button,.memories button{background:none;border:none;color:var(--plum);font:23px var(--serif);padding:0;width:42px;height:42px;border-radius:50%}
+.album .playback{font:16px var(--sans);position:absolute;right:0;border:1px solid #c6a6bb;width:36px;height:36px}
+.markers button{width:26px;display:grid;place-items:center}
+.markers button:before{content:"";height:7px;width:7px;background:#c4a2b7;border-radius:50%}
+.markers [aria-current=true]:before{background:var(--plum);box-shadow:0 0 0 3px var(--paper),0 0 0 4px #a6809a}
+.album button:hover,.memories button:hover{color:var(--mauve)}
+.memories{margin:36px auto 0;max-width:680px}
+.memories button{flex:none}
+.film{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;min-width:0}
+.film img{flex:none;width:calc((100% - 24px)/3);aspect-ratio:1;scroll-snap-align:start;border-radius:4px}
+@media(prefers-reduced-motion:no-preference){
+ .photo-stage img{transition:opacity .75s ease}
+ .film{scroll-behavior:smooth}
+}
+@media(max-width:950px){
+ .album{width:min(100%,36svh,350px)}
+ .invitation-inner{gap:12px}
+ .album-controls{margin-top:9px;padding-right:30px;gap:0}
+ .markers button{width:clamp(18px,5vw,25px)}
+ .album-controls>button{width:34px}
+ .album .playback{height:31px;width:31px}
+ .film img{width:calc((100% - 12px)/2)}
+ .memories button{width:32px}
+}
+@media(max-height:600px) and (max-width:950px){.album{width:min(100%,245px)}}
+@media print{.memories,.album-controls{display:none}}
