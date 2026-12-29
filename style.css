@@ -468,3 +468,8 @@ body:has(#photo-viewer[open]){overflow:hidden}
   @keyframes glint{0%{opacity:0;transform:scale(.3)}45%{opacity:1}100%{opacity:0;transform:translateY(-34px) rotate(75deg)}}
 }
 @media print{.memory-links,.wish-link{display:none}}
+.welcome-extras{display:flex;justify-content:center;gap:clamp(8px,3vw,26px);flex-wrap:wrap}
+.welcome-extras .wish-link{min-height:44px;font-weight:550}
+.program-home{display:flex;align-items:center;justify-content:center;gap:8px;width:fit-content;min-height:44px;margin:0 auto 10px;padding:0 15px;font:600 15px var(--sans);color:var(--plum);text-underline-offset:4px}
+.program-home span{font-size:20px}
+@media print{.program-home{display:none}}
