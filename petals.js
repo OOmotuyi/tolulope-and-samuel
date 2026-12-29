@@ -1,6 +1,5 @@
 (() => {
   const home = document.getElementById('invitation');
-  const button = document.getElementById('petal-control');
   const layer = home.querySelector('.petals');
   const petals = Array.from(layer.children);
   const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -28,10 +27,8 @@
     cancelAnimationFrame(frame);
     last = 0;
     height = layer.clientHeight || window.innerHeight;
-    button.textContent = running ? 'Pause petals' : 'Start petals';
     if (running && !document.hidden && !home.hidden) frame = requestAnimationFrame(draw);
   }
-  button.addEventListener('click', () => {running = !running;sync();});
   const update = () => {if (!ios) running = !reduced.matches;sync();};
   if (reduced.addEventListener) reduced.addEventListener('change',update);
   else reduced.addListener(update);

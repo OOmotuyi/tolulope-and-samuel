@@ -4,7 +4,6 @@
   const slides = Array.from(stage.querySelectorAll('img'));
   const playback = album.querySelector('.playback');
   const hero = document.querySelector('.portrait-open');
-  const heroPlay = document.querySelector('.hero-play');
   const portraits = slides.map((slide,i) => {
     if (i === slides.length-1) return hero.querySelector('img');
     const portrait = slide.cloneNode(false);
@@ -73,12 +72,8 @@
   function schedule() {
     clearTimeout(timer);
     clearTimeout(ahead);
-    [playback,heroPlay].forEach(button => {
-      button.textContent = playing ? 'Ⅱ' : '▶';
-      button.setAttribute('aria-label', playing ? 'Pause slideshow' : 'Play slideshow');
-    });
-    heroPlay.textContent = playing ? 'Ⅱ Pause' : '▶ Play';
-    heroPlay.setAttribute('aria-label', (playing ? 'Pause slideshow' : 'Play slideshow'));
+    playback.textContent = playing ? "Ⅱ" : "▶";
+    playback.setAttribute("aria-label", playing ? "Pause slideshow" : "Play slideshow");
     document.getElementById('invitation').setAttribute('data-playing',String(playing));
     filmPlay.textContent = filmPlaying ? 'Ⅱ  Pause slideshow' : '▶  Play slideshow';
     if (document.hidden || document.getElementById('photo-viewer').open) return;
@@ -127,7 +122,7 @@
   }
   album.querySelectorAll('[data-step]').forEach(btn =>
     btn.addEventListener('click', () => show(index + Number(btn.dataset.step))));
-  [playback,heroPlay].forEach(button => button.addEventListener('click', () => { ++pending; playing = !playing; schedule(); }));
+  playback.addEventListener('click', () => { ++pending; playing = !playing; schedule(); });
   [album,hero].forEach(panel => panel.addEventListener('keydown', e => {
     if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
       e.preventDefault(); show(index + (e.key === 'ArrowRight' ? 1 : -1));
