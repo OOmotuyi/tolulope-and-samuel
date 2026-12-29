@@ -63,6 +63,10 @@
       return;
     }
     renderResults();
+    const cards = $('results').children;
+    if (cards.length === 1 && cards[0].className.includes('result-card')) {
+      cards[0].classList.add('reveal');
+    }
     if (compact()) {
       input.blur();
       $('results').focus({preventScroll:true});
