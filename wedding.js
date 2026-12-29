@@ -42,10 +42,10 @@
     document.querySelector('.greeting .salutation').textContent='With love and gratitude';
     document.querySelector('.greeting .gather').textContent='Thank you for celebrating with us. We’ll remember your prayers, your laughter and the joy of having you beside us.';
     const [first,second]=document.querySelectorAll('.invitation-links a');
-    first.href='thank-you.html';
-    first.textContent='Our Thank You';
-    second.href='thank-you.html#guestbook';
-    second.textContent='Sign the Guestbook';
+    first.href='thank-you.html#guestbook';
+    first.textContent='Sign the Guestbook';
+    second.href='thank-you.html#memories';
+    second.textContent='Share Photos';
     document.getElementById('invitation').setAttribute('data-celebrated','true');
     document.querySelector('.letter p').textContent='Some of you have known us since we were little. Others joined us along the way. Seeing you together on our wedding day was a gift we’ll always treasure.';
   }

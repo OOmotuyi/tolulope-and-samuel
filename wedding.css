@@ -282,3 +282,16 @@
  #petal-control{left:110px;right:auto;top:78px;bottom:auto;padding:0 11px;font-size:13px}
 }
 @media screen{.vows .petals i{animation:none!important}}
+
+/* A soft ivory wash over the couple's portrait on each program page. */
+@media screen{
+  .spread .day-book{isolation:isolate}
+  .spread .page-portrait{
+    position:absolute;inset:0 0 auto;z-index:-1;pointer-events:none;
+    width:100%;aspect-ratio:2/3;max-height:100%;border-radius:inherit;
+    background:url("assets/tee-8079.webp") center 28% / cover no-repeat;
+    opacity:.19;filter:saturate(.65);
+    -webkit-mask-image:linear-gradient(transparent,#000 18%,#000 62%,transparent);
+    mask-image:linear-gradient(transparent,#000 18%,#000 62%,transparent)
+  }
+}
