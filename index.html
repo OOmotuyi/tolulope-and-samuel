@@ -15,7 +15,7 @@
   <script src="core.js?v=seating-26-3" defer></script>
   <script src="app.js?v=book3" defer></script>
   <script src="gallery.js?v=auto4" defer></script>
-  <link rel="stylesheet" href="wedding.css?v=open4">
+  <link rel="stylesheet" href="wedding.css?v=rings1">
   <script src="wedding.js?v=links2" defer></script>
 </head>
 <body>
@@ -36,6 +36,30 @@
       </div>
       <div class="petals" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
       <div class="greeting">
+        <svg class="wedding-rings" viewBox="0 0 180 94" aria-hidden="true" focusable="false">
+          <defs>
+            <linearGradient id="bandGold" x1="0" y1="0" x2="1" y2="0.85">
+              <stop stop-color="#915016"/><stop offset=".17" stop-color="#ffe4a0"/>
+              <stop offset=".29" stop-color="#fffbdc"/><stop offset=".43" stop-color="#c08432"/>
+              <stop offset=".62" stop-color="#ffe9a8"/><stop offset=".77" stop-color="#fff6cf"/>
+              <stop offset=".9" stop-color="#c07b2c"/><stop offset="1" stop-color="#fbd689"/>
+            </linearGradient>
+            <g id="gold-band" fill="none">
+              <circle r="30" stroke="#673411" stroke-width="9"/>
+              <circle r="30" stroke="url(#bandGold)" stroke-width="7.5"/>
+              <circle r="33" stroke="#fff5c4" stroke-width="1"/>
+              <circle r="27" stroke="#ac6827" stroke-width="1"/>
+              <path d="M-27 -12A30 30 0 0 1 2 -30" stroke="#fffde9" stroke-linecap="round" stroke-width="1.6"/>
+            </g>
+            <clipPath id="upper-band"><rect x="-40" y="-40" width="80" height="40"/></clipPath>
+            <path id="ring-star" d="M0-14Q1-1 11 0Q1 1 0 14Q-1 1-11 0Q-1-1 0-14" fill="#fffbe3"/>
+          </defs>
+          <g transform="translate(70 49)"><g class="band-left"><use href="#gold-band"/></g></g>
+          <g transform="translate(110 49)"><g class="band-right"><use href="#gold-band"/></g></g>
+          <g transform="translate(70 49)"><g class="band-left"><use href="#gold-band" clip-path="url(#upper-band)"/></g></g>
+          <g transform="translate(54 23)"><g class="ring-glint"><use href="#ring-star"/></g></g>
+          <g transform="translate(135 32) scale(.64)"><g class="ring-glint second"><use href="#ring-star"/></g></g>
+        </svg>
         <p class="salutation">Two hearts. One beautiful beginning.</p>
         <h1 id="couple-names"><span>Tolulope</span> <em>&amp;</em> <span>Samuel</span></h1>
         <p class="gather">With grateful hearts, we welcome you to our wedding. Your presence makes this day even more special.</p>

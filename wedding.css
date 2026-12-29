@@ -245,3 +245,28 @@
  .open-program svg{width:23px}
 }
 @media screen and (max-height:550px){.program-card .setting{min-height:0;height:100px}}
+
+/* Interlocking gold bands */
+.wedding-rings{display:block;width:clamp(128px,13vw,194px);height:auto;margin:0 auto 9px;overflow:visible;filter:drop-shadow(0 3px 5px #21061780);pointer-events:none}
+.ring-glint{filter:drop-shadow(0 0 3px #ffd477)}
+@media screen and (max-width:950px){
+ .wedding-rings{width:116px;margin-bottom:4px}
+}
+@media screen and (max-height:700px){.wedding-rings{width:96px;margin-bottom:2px}}
+@media screen and (prefers-reduced-motion:no-preference){
+ .band-left,.band-right{animation:ringJoin 1.85s .18s cubic-bezier(.24,.71,.24,1) both}
+ .band-left{--from:-34px;--angle:-42deg;--tilt:8deg}
+ .band-right{--from:34px;--angle:42deg;--tilt:-8deg}
+ .ring-glint{animation:ringLight .95s 1.5s ease-out both}
+ .ring-glint.second{animation-delay:1.93s}
+ @keyframes ringJoin{
+   0%{transform:translateX(var(--from)) rotate(var(--angle)) scaleX(.76)}
+   52%{transform:translateX(0) rotate(var(--tilt)) scaleX(.88)}
+   100%{transform:translateX(0) rotate(0) scaleX(1)}
+ }
+ @keyframes ringLight{
+   0%{opacity:0;transform:scale(.1) rotate(-40deg)}
+   45%{opacity:1;transform:scale(1.45) rotate(5deg)}
+   100%{opacity:.92;transform:scale(.82) rotate(0)}
+ }
+}
