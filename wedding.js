@@ -3,13 +3,15 @@
   function status(){
     ready.textContent = navigator.onLine ? 'Saved for offline use on this device' : 'Offline · Showing your saved copy';
   }
-  if ('serviceWorker' in navigator) {
+  if ('serviceWorker' in navigator) window.addEventListener('load',()=>{
+    setTimeout(()=>{
     navigator.serviceWorker.register('./sw.js',{updateViaCache:'none'}).then(()=>navigator.serviceWorker.ready).then(()=>{
       status();
       window.addEventListener('online',status);
       window.addEventListener('offline',status);
     }).catch(()=>{ready.textContent='Connect to the internet to see the latest version.'});
-  }
+    },1200);
+  },{once:true});
   if (!document.getElementById('invitation')) return;
   const replay = document.querySelector('.ring-replay');
   replay.addEventListener('click', () => {

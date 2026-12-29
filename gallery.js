@@ -13,6 +13,48 @@
     hero.append(portrait);
     return portrait;
   });
+  const home = document.getElementById('invitation');
+  const wrap = n => (n + slides.length) % slides.length;
+  const compact = src => src.replace('assets/', 'assets/compact/');
+  const limited = navigator.connection && navigator.connection.saveData;
+  let pending=0, ahead=0, nearAlbum=false;
+  function load(img, src) {
+    if (img.getAttribute('src')===src) return;
+    img.decoding='async';
+    img.onerror=()=>{
+      img.onerror=null;
+      if(src!==img.dataset.photo) img.src=img.dataset.photo;
+    };
+    img.src=src;
+  }
+  function prepare(i) {
+    const img=portraits[wrap(i)];
+    const src=img.dataset.photo;
+    const w=hero.clientWidth || innerWidth, h=hero.clientHeight || innerHeight;
+    const landscape=src.includes('7848');
+    const needed=Math.max(w,h*(landscape?1.5:2/3))*devicePixelRatio;
+    const choice=landscape && window.firstPortrait ? window.firstPortrait :
+      needed <= (landscape?1080:900) ? compact(src) : src;
+    load(img,choice);
+    return img;
+  }
+  function thumbnails() {
+    if(!nearAlbum || home.hidden) return;
+    for(const n of [index,index-1,index+1]) {
+      const img=slides[wrap(n)];
+      img.loading='eager';
+      load(img,compact(img.dataset.photo));
+    }
+  }
+  function route(){
+    document.querySelectorAll('[data-cover]').forEach(img=>{
+      if(!img.closest('[role=tabpanel]').hidden && !img.hasAttribute('src')) img.src=img.dataset.cover;
+    });
+    if(!program.hidden){
+      program.querySelectorAll('img[data-photo]').forEach(img=>load(img,compact(img.dataset.photo)));
+    }
+    if(!home.hidden) { prepare(index-1); thumbnails(); }
+  }
   const motion = matchMedia('(prefers-reduced-motion: reduce)');
   const film = document.querySelector('.film');
   const filmPlay = document.querySelector('.film-play');
@@ -30,6 +72,7 @@
   });
   function schedule() {
     clearTimeout(timer);
+    clearTimeout(ahead);
     [playback,heroPlay].forEach(button => {
       button.textContent = playing ? 'Ⅱ' : '▶';
       button.setAttribute('aria-label', playing ? 'Pause slideshow' : 'Play slideshow');
@@ -42,11 +85,34 @@
     if (!program.hidden && filmPlaying) {
       timer = setTimeout(() => moveFilm(1), 5000);
     } else if (playing && !document.getElementById('invitation').hidden) {
+      ahead=setTimeout(()=>prepare(index),limited?2300:1300);
       timer = setTimeout(() => show(index+1), 3800);
     }
   }
   function show(n) {
-    index = (n + slides.length) % slides.length;
+    const ticket=++pending;
+    clearTimeout(timer);
+    if (!home.hidden && n!==index) {
+      const img=prepare(n-1);
+      if (!img.complete) {
+        const done=()=>{
+          img.removeEventListener('load',done);
+          img.removeEventListener('error',done);
+          if(ticket!==pending || home.hidden)return;
+          if(img.naturalWidth) show(n);
+          else if(playing) timer=setTimeout(()=>show(n+1),1000);
+        };
+        img.addEventListener('load',done);
+        img.addEventListener('error',done);
+        return;
+      }
+      if(!img.naturalWidth){
+        if(playing) timer=setTimeout(()=>show(n+1),1000);
+        return;
+      }
+    }
+    index = wrap(n);
+    thumbnails();
     slides.forEach((slide,i) => {
       const offset = (i-index+slides.length) % slides.length;
       const featured = offset === slides.length-1;
@@ -61,7 +127,7 @@
   }
   album.querySelectorAll('[data-step]').forEach(btn =>
     btn.addEventListener('click', () => show(index + Number(btn.dataset.step))));
-  [playback,heroPlay].forEach(button => button.addEventListener('click', () => { playing = !playing; schedule(); }));
+  [playback,heroPlay].forEach(button => button.addEventListener('click', () => { ++pending; playing = !playing; schedule(); }));
   [album,hero].forEach(panel => panel.addEventListener('keydown', e => {
     if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
       e.preventDefault(); show(index + (e.key === 'ArrowRight' ? 1 : -1));
@@ -92,6 +158,17 @@
   else motion.addListener(updateMotion);
   window.addEventListener('pageshow',schedule);
   document.addEventListener('visibilitychange',schedule);
+  route();
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(entries=>{
+      nearAlbum=entries[0].isIntersecting;
+      thumbnails();
+    }).observe(album);
+  } else nearAlbum=true;
+  window.addEventListener('resize',()=>{
+    window.firstPortrait=null;
+    if(!home.hidden) prepare(index-1);
+  });
   show(0);
   const viewer = document.getElementById('photo-viewer');
   const full = viewer.querySelector('img');
@@ -99,13 +176,14 @@
   let active=0, firstX;
   function display(n) {
     active=(n+slides.length)%slides.length;
-    full.src=slides[active].src;
+    full.src=slides[active].dataset.photo;
     full.alt=slides[active].alt;
     count.textContent=(active+1)+' / '+slides.length;
   }
   function openPhoto(img) {
+    ++pending; clearTimeout(ahead);
     clearTimeout(timer);
-    display(slides.findIndex(slide => slide.src===img.src));
+    display(slides.findIndex(slide => slide.dataset.photo===img.dataset.photo));
     viewer.showModal();
   }
   hero.addEventListener('click',e=>{ if(!dragged || !e.detail) openPhoto(portraits[(index+slides.length-1)%slides.length]); });
@@ -125,7 +203,7 @@
     if(Math.abs(dx)>40) display(active+(dx<0?1:-1));
     firstX=undefined;
   });
-  window.addEventListener('hashchange',()=>{ if(viewer.open) viewer.close(); schedule(); });
+  window.addEventListener('hashchange',()=>{ ++pending; if(viewer.open) viewer.close(); route(); schedule(); });
   function moveFilm(direction) {
     const max = film.scrollWidth - film.clientWidth;
     const step = film.firstElementChild.offsetWidth + 12;
@@ -137,7 +215,11 @@
     filmPlaying = !filmPlaying;
     schedule();
   });
-  film.addEventListener('scroll', schedule, {passive:true});
+  let scrolling;
+  film.addEventListener('scroll', ()=>{
+    clearTimeout(scrolling);
+    scrolling=setTimeout(schedule,120);
+  }, {passive:true});
   document.querySelectorAll('.memories > button').forEach((button,i) => {
     button.addEventListener('click', () => moveFilm(i ? 1 : -1));
   });

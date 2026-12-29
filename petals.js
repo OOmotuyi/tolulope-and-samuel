@@ -8,7 +8,10 @@
     (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
   let running = ios || !reduced.matches;
   let frame = 0, elapsed = 0, last = 0, height = 0;
+  const constrained = (navigator.hardwareConcurrency||8)<=4 || (navigator.deviceMemory||8)<=4;
+  const interval = constrained ? 32 : 15;
   function draw(now) {
+    if (now-last<interval) { frame=requestAnimationFrame(draw); return; }
     if (last) elapsed += Math.min(now - last, 80);
     last = now;
     petals.forEach((p, i) => {

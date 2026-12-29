@@ -9,15 +9,25 @@
   <title>Tolulope &amp; Samuel · Our Wedding</title>
   <link rel="icon" href="assets/monogram.svg" type="image/svg+xml">
   <link rel="preload" href="assets/fonts/regular.woff" as="font" type="font/woff" crossorigin>
+  <script>
+    // Start the cover request while the page is still being parsed.
+    if (['','#home','#welcome-links'].includes(location.hash)) {
+      const preload=document.createElement('link');
+      preload.rel='preload'; preload.as='image';
+      preload.href=window.firstPortrait=(Math.max(innerWidth,innerHeight*.99)*devicePixelRatio<=1080
+        ? 'assets/compact/' : 'assets/')+'tee-7848.webp';
+      document.head.append(preload);
+    }
+  </script>
   <link rel="stylesheet" href="style.css?v=grace-2">
   <script src="config.js" defer></script>
   <script src="snapshot.js?v=final25-2" defer></script>
   <script src="core.js?v=seating-26-3" defer></script>
-  <script src="app.js?v=book3" defer></script>
-  <script src="gallery.js?v=petals3" defer></script>
+  <script src="app.js?v=fast1" defer></script>
+  <script src="gallery.js?v=fast1" defer></script>
   <link rel="stylesheet" href="wedding.css?v=portraits2">
-  <script src="wedding.js?v=thanks3" defer></script>
-  <script src="petals.js?v=4" defer></script>
+  <script src="wedding.js?v=fast1" defer></script>
+  <script src="petals.js?v=fast1" defer></script>
 </head>
 <body>
 <a class="skip" id="skip-details" href="#event-tabs">Skip to wedding information</a>
@@ -31,7 +41,7 @@
     </div>
     <div class="vows">
       <div class="hero-photo">
-        <button class="portrait-open" type="button" aria-label="Open full photo gallery"><img class="featured" src="assets/tee-7848.webp" alt="Samuel and Tolulope laughing together in the garden" width="2048" height="1365" fetchpriority="high"><span aria-hidden="true">⤢</span></button>
+        <button class="portrait-open" type="button" aria-label="Open full photo gallery"><img class="featured" data-photo="assets/tee-7848.webp" alt="Samuel and Tolulope laughing together in the garden" width="2048" height="1365" fetchpriority="high"><span aria-hidden="true">⤢</span></button>
         <button class="hero-play" type="button" aria-label="Pause slideshow">Ⅱ Pause</button>
         <button type="button" id="petal-control">Pause petals</button>
         <i class="spark s1" aria-hidden="true"></i><i class="spark s2" aria-hidden="true"></i>
@@ -84,14 +94,14 @@
     <div class="keepsake">
       <div class="album" role="region" aria-roledescription="carousel" aria-label="Our photographs">
         <button type="button" class="photo-stage" aria-label="Open this photo full screen">
-          <img src="assets/tee-8051.webp" alt="Holding hands beneath a canopy of red flowers" class="current" loading="lazy">
-          <img src="assets/tee-7812.webp" alt="Tolulope and Samuel holding hands beneath the trees" aria-hidden="true" loading="lazy">
-          <img src="assets/tee-7949.webp" alt="The couple by the fountain between white columns" aria-hidden="true" loading="lazy">
-          <img src="assets/tee-7802.webp" alt="Tolulope and Samuel leaning over the water together" aria-hidden="true" loading="lazy">
-          <img src="assets/tee-8079.webp" alt="The couple smiling beside the stone colonnade" aria-hidden="true" loading="lazy">
-          <img src="assets/tee-7975.webp" alt="A black and white portrait across the fountain" aria-hidden="true" loading="lazy">
-          <img src="assets/tee-8083.webp" alt="Sharing a quiet moment in the afternoon sun" aria-hidden="true" loading="lazy">
-          <img src="assets/tee-7848.webp" alt="Samuel and Tolulope laughing together in the garden" aria-hidden="true" loading="lazy">
+          <img data-photo="assets/tee-8051.webp" alt="Holding hands beneath a canopy of red flowers" class="current" loading="lazy">
+          <img data-photo="assets/tee-7812.webp" alt="Tolulope and Samuel holding hands beneath the trees" aria-hidden="true" loading="lazy">
+          <img data-photo="assets/tee-7949.webp" alt="The couple by the fountain between white columns" aria-hidden="true" loading="lazy">
+          <img data-photo="assets/tee-7802.webp" alt="Tolulope and Samuel leaning over the water together" aria-hidden="true" loading="lazy">
+          <img data-photo="assets/tee-8079.webp" alt="The couple smiling beside the stone colonnade" aria-hidden="true" loading="lazy">
+          <img data-photo="assets/tee-7975.webp" alt="A black and white portrait across the fountain" aria-hidden="true" loading="lazy">
+          <img data-photo="assets/tee-8083.webp" alt="Sharing a quiet moment in the afternoon sun" aria-hidden="true" loading="lazy">
+          <img data-photo="assets/tee-7848.webp" alt="Samuel and Tolulope laughing together in the garden" aria-hidden="true" loading="lazy">
         </button>
         <div class="album-controls">
           <button type="button" data-step="-1" aria-label="Previous photograph">←</button>
@@ -116,7 +126,7 @@
     <a class="program-home" href="#home"><span aria-hidden="true">←</span> Back to Home</a>
     <a class="place-card program-card" href="#service" aria-label="Open the Program">
       <div class="setting">
-        <img src="assets/program-booklet.webp" alt="" width="1152" height="768">
+        <img data-cover="assets/program-booklet.webp" alt="" width="1152" height="768">
       </div>
       <div class="program-intro">
         <p class="eyebrow">Tolulope &amp; Samuel</p>
@@ -154,7 +164,7 @@
         <li><span>Announcements</span></li>
       </ol>
     <div class="interlude">Join us for refreshments and photos, then find your table in the ballroom.</div>
-      <img class="book-photo" src="assets/tee-7812.webp" alt="Tolulope and Samuel holding hands" loading="lazy">
+      <img class="book-photo" data-photo="assets/tee-7812.webp" alt="Tolulope and Samuel holding hands" loading="lazy">
       <a class="turn" href="#reception">Next · Reception →</a>
     </section>
     <section class="day-book" id="reception" tabindex="-1" aria-labelledby="reception-title">
@@ -193,14 +203,14 @@
     <div class="memories" aria-label="More photos of Tolulope and Samuel" role="region" aria-roledescription="carousel">
       <button type="button" aria-label="Previous photos">←</button>
       <div class="film" tabindex="0" aria-label="Scroll through our photos">
-        <button class="film-photo" type="button" aria-label="Enlarge photo 1"><img src="assets/tee-7812.webp" alt="Tolulope and Samuel holding hands beneath the trees" loading="lazy"></button>
-        <button class="film-photo" type="button" aria-label="Enlarge photo 2"><img src="assets/tee-8079.webp" alt="The couple smiling beside the stone colonnade" loading="lazy"></button>
-        <button class="film-photo" type="button" aria-label="Enlarge photo 3"><img src="assets/tee-7975.webp" alt="A black and white portrait across the fountain" loading="lazy"></button>
-        <button class="film-photo" type="button" aria-label="Enlarge photo 4"><img src="assets/tee-8051.webp" alt="Holding hands beneath a canopy of red flowers" loading="lazy"></button>
-        <button class="film-photo" type="button" aria-label="Enlarge photo 5"><img src="assets/tee-7802.webp" alt="Tolulope and Samuel leaning over the water together" loading="lazy"></button>
-        <button class="film-photo" type="button" aria-label="Enlarge photo 6"><img src="assets/tee-7949.webp" alt="The couple by the fountain between white columns" loading="lazy"></button>
-        <button class="film-photo" type="button" aria-label="Enlarge photo 7"><img src="assets/tee-8083.webp" alt="Sharing a quiet moment in the afternoon sun" loading="lazy"></button>
-        <button class="film-photo" type="button" aria-label="Enlarge photo 8"><img src="assets/tee-7848.webp" alt="Samuel and Tolulope laughing together in the garden" loading="lazy"></button>
+        <button class="film-photo" type="button" aria-label="Enlarge photo 1"><img data-photo="assets/tee-7812.webp" alt="Tolulope and Samuel holding hands beneath the trees" loading="lazy"></button>
+        <button class="film-photo" type="button" aria-label="Enlarge photo 2"><img data-photo="assets/tee-8079.webp" alt="The couple smiling beside the stone colonnade" loading="lazy"></button>
+        <button class="film-photo" type="button" aria-label="Enlarge photo 3"><img data-photo="assets/tee-7975.webp" alt="A black and white portrait across the fountain" loading="lazy"></button>
+        <button class="film-photo" type="button" aria-label="Enlarge photo 4"><img data-photo="assets/tee-8051.webp" alt="Holding hands beneath a canopy of red flowers" loading="lazy"></button>
+        <button class="film-photo" type="button" aria-label="Enlarge photo 5"><img data-photo="assets/tee-7802.webp" alt="Tolulope and Samuel leaning over the water together" loading="lazy"></button>
+        <button class="film-photo" type="button" aria-label="Enlarge photo 6"><img data-photo="assets/tee-7949.webp" alt="The couple by the fountain between white columns" loading="lazy"></button>
+        <button class="film-photo" type="button" aria-label="Enlarge photo 7"><img data-photo="assets/tee-8083.webp" alt="Sharing a quiet moment in the afternoon sun" loading="lazy"></button>
+        <button class="film-photo" type="button" aria-label="Enlarge photo 8"><img data-photo="assets/tee-7848.webp" alt="Samuel and Tolulope laughing together in the garden" loading="lazy"></button>
               </div>
       <button type="button" aria-label="Next photos">→</button>
     </div>
@@ -211,7 +221,7 @@
   <section class="welcome" aria-labelledby="page-title">
     <div class="place-card">
       <div class="setting">
-        <img src="assets/place-setting.webp" width="1152" height="768" alt="A T &amp; S place card on a plum napkin, framed by roses and gold cutlery">
+        <img data-cover="assets/place-setting.webp" width="1152" height="768" alt="A T &amp; S place card on a plum napkin, framed by roses and gold cutlery">
       </div>
       <div class="seat-finder">
         <p class="eyebrow">Tolulope &amp; Samuel &nbsp;·&nbsp; Reception</p>
@@ -226,14 +236,14 @@
         </form>
         <div class="seat-actions">
           <button class="browse-button" id="browse" type="button" aria-expanded="false" aria-controls="chart-section">View the seating chart <span aria-hidden="true">↓</span></button>
-          <a href="Tolulope_Samuel_Seating_Chart_24x36.pdf?v=final25-2">Printable PDF <span aria-hidden="true">↗</span></a>
+          
         </div>
       </div>
     </div>
     <div id="results" tabindex="-1" aria-live="polite" aria-atomic="true"></div>
   </section>
   <section id="chart-section" class="chart-section" aria-labelledby="chart-title" hidden>
-    <div class="chart-top"><div><p class="eyebrow">Choose a table number to see its guests</p><h2 id="chart-title">The seating chart</h2></div><a class="mobile-pdf" href="Tolulope_Samuel_Seating_Chart_24x36.pdf?v=final25-2">Open printable chart (PDF)</a><button class="secondary" id="print" type="button">Print / save PDF</button></div>
+    <div class="chart-top"><div><p class="eyebrow">Choose a table number to see its guests</p><h2 id="chart-title">The seating chart</h2></div></div>
     <nav id="table-nav" class="table-nav" aria-label="Jump to a table"></nav>
     <div class="chart-grid" id="chart"></div>
   </section>

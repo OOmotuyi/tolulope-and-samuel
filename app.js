@@ -5,7 +5,7 @@
   const input = $('guest-name');
   let current;
   function renderChart() {
-    $('chart').replaceChildren(); $('table-nav').replaceChildren();
+    $('chart').textContent=''; $('table-nav').textContent='';
     for (const table of current.tables) {
       const article = document.createElement('article'); article.className = 'table-card'; article.id = 'table-' + table.number;
       const h = document.createElement('h3'); h.textContent = 'Table ' + table.number; article.append(h);
@@ -15,9 +15,9 @@
       const a = document.createElement('a'); a.href = '#table-' + table.number; a.textContent = table.number; a.setAttribute('aria-label', 'Go to Table ' + table.number); $('table-nav').append(a);
     }
   }
-  function showChart() { $('chart-section').hidden = false; $('browse').setAttribute('aria-expanded', 'true'); $('browse').textContent = 'Hide the seating chart ↑'; }
+  function showChart() { if (current && !$('chart').firstChild) renderChart(); $('chart-section').hidden = false; $('browse').setAttribute('aria-expanded', 'true'); $('browse').textContent = 'Hide the seating chart ↑'; }
   function renderResults() {
-    const results = $('results'); results.replaceChildren();
+    const results = $('results'); results.textContent='';
     if (!current || core.normalize(input.value).length < 2) return;
     const matches = core.search(current, input.value);
     const message = document.createElement('p'); message.className = 'result-message';
@@ -47,7 +47,6 @@
   }
   try {
     current = core.validate(window.SEATING_SNAPSHOT);
-    renderChart();
   } catch (_) {
     const error = document.createElement('p'); error.className = 'result-message';
     error.textContent = 'Unable to load seating. Please ask an usher for your table.';
@@ -78,7 +77,7 @@
       showChart();
       if (compact() && !/^#table-/.test(location.hash)) $('chart-section').scrollIntoView({block:'start'});
     } else { $('chart-section').hidden = true; $('browse').setAttribute('aria-expanded', 'false'); $('browse').textContent = 'View the seating chart ↓'; } });
-  $('print').addEventListener('click', () => { showChart(); window.print(); });
+
 })();
 
 (() => {
