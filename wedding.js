@@ -11,6 +11,14 @@
     }).catch(()=>{ready.textContent='Connect to the internet to see the latest version.'});
   }
   if (!document.getElementById('invitation')) return;
+  const replay = document.querySelector('.ring-replay');
+  replay.addEventListener('click', () => {
+    replay.classList.remove('replaying');
+    replay.classList.add('reset-rings');
+    void replay.offsetWidth;
+    replay.classList.remove('reset-rings');
+    replay.classList.add('replaying');
+  });
   const menu = document.getElementById('more-menu');
   if (menu) {
     document.getElementById('more-open').addEventListener('click',()=>menu.showModal());
