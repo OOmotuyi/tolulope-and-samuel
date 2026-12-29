@@ -9,7 +9,7 @@
   <link rel="icon" href="assets/monogram.svg">
   <link rel="stylesheet" href="style.css?v=grace-1">
   <link rel="stylesheet" href="memories.css?v=1">
-  <script src="memories.js?v=2" defer></script>
+  <script src="memories.js?v=note3" defer></script>
   <link rel="stylesheet" href="wedding.css?v=links2">
   <script src="wedding.js?v=links2" defer></script>
 </head>
@@ -33,7 +33,7 @@
       <section class="day-book" id="guestbook" aria-labelledby="write">
         <h2 id="write">Our guestbook</h2>
         <p>Leave us a prayer, a favorite memory or a little advice for married life.</p>
-        <form id="wish">
+        <form id="wish" data-endpoint="">
           <label for="author">Your name</label>
           <input id="author" autocomplete="name" required maxlength="90">
           <label for="words">Your message</label>
@@ -43,9 +43,10 @@
             <p id="letter-text"></p>
             <strong id="letter-signature"></strong>
           </div>
-          <button type="submit">Share your note</button>
+          <button type="submit" id="save-note" hidden>Save to guestbook</button>
+          <button type="button" id="share-note">Share your note</button>
           <button type="button" id="copy">Copy note</button>
-          <p class="explain">Choose Tolulope or Samuel in your messaging app to send your note. Only your chosen recipient receives it. This site does not save messages.</p>
+          <p class="explain" id="note-info">Choose Tolulope or Samuel in your messaging app to send your note. Only your chosen recipient receives it. This site does not save messages.</p>
           <p id="wish-status" role="status"></p>
         </form>
       </section>

@@ -32,7 +32,7 @@
 .vows .hero-photo .portrait-open{position:absolute;inset:0;width:100%;height:100%;aspect-ratio:auto}
 @media screen{
   .vows .petals{display:block;position:absolute;inset:0;overflow:hidden;z-index:1;pointer-events:none}
-  .vows .petals i{position:absolute;top:-32px;left:var(--x);width:17px;height:24px;border-radius:95% 12% 85% 24%;background:linear-gradient(120deg,#fff3eb,#f7a8bd 58%,#c9788b);box-shadow:inset 2px 2px 4px #fff9,0 1px 4px #53203c44;animation:rosefall var(--speed,9s) linear var(--offset) infinite;transform-origin:center}
+  .vows .petals i{position:absolute;top:-32px;left:var(--x);width:17px;height:24px;border-radius:95% 12% 85% 24%;background:linear-gradient(120deg,#fff3eb,#f7a8bd 58%,#c9788b);box-shadow:inset 2px 2px 4px #fff9,0 1px 4px #53203c44;animation:none;will-change:transform;transform-origin:center}
   .vows .petals i:nth-child(1){--x:5%;--offset:-3s}
   .vows .petals i:nth-child(2){--x:16%;--offset:-7s;--speed:10s}
   .vows .petals i:nth-child(3){--x:26%;--offset:-1s}
@@ -46,17 +46,10 @@
   .vows .petals i:nth-child(11){--x:11%;--offset:-.4s;--speed:8s}
   .vows .petals i:nth-child(12){--x:87%;--offset:-.1s;--speed:10s}
   .vows .petals i:nth-child(even){width:12px;height:18px;background:linear-gradient(130deg,#fff8ef,#eab48e)}
-  @keyframes rosefall{
-    0%{opacity:0;transform:translate3d(0,0,0) rotate(15deg)}
-    12%{opacity:.94}
-    46%{transform:translate3d(15px,42vh,0) rotate(155deg) rotateY(48deg);opacity:.82}
-    85%{opacity:.62}
-    100%{transform:translate3d(-16px,108vh,0) rotate(365deg);opacity:0}
-  }
-  .invitation[data-playing=false] .vows .petals i,.invitation[data-playing=false] .vows .featured{animation-play-state:paused}
+.invitation[data-playing=false] .vows .featured{animation-play-state:paused}
 }
 @media(prefers-reduced-motion:reduce){
-  .invitation .vows .petals i{animation-play-state:paused}
+
   .film{scroll-behavior:auto!important;scroll-snap-type:none}
   .invitation .photo-stage img,.invitation .portrait-open img{transition:none!important;animation:none!important}
 }
@@ -283,3 +276,9 @@
    100%{opacity:.92;transform:scale(.82) rotate(0)}
  }
 }
+
+#petal-control{position:absolute;z-index:4;right:178px;bottom:22px;min-height:44px;border-radius:24px;padding:0 14px;border:1px solid #fff9;color:#fffaf3;background:#301128de;font:550 14px var(--sans);touch-action:manipulation}
+@media(max-width:950px){
+ #petal-control{left:110px;right:auto;top:78px;bottom:auto;padding:0 11px;font-size:13px}
+}
+@media screen{.vows .petals i{animation:none!important}}

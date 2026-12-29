@@ -27,9 +27,48 @@
     });
   }
   get('copy').addEventListener('click', copyNote);
-  if (!navigator.share) form.querySelector('button').textContent = 'Open email draft';
+  const endpoint = form.dataset.endpoint;
+  const save = get('save-note'), send = get('share-note');
+  if (!navigator.share) send.textContent = 'Open email draft';
+  if (endpoint) {
+    save.hidden = false;
+    get('note-info').textContent = 'Save adds your name and note to the couple’s Google Doc, visible to people with access to it. You can also share directly from your phone.';
+  }
+  let submission;
+  let busy = false;
   form.addEventListener('submit', async event => {
     event.preventDefault();
+    if (!endpoint) {send.click();return;}
+    if (busy || !form.reportValidity()) return;
+    const name = get('author').value.trim(), note = get('words').value.trim();
+    if (!name || !note) return;
+    if (!submission || name !== submission.name || note !== submission.note) {
+      const id = Array.from(crypto.getRandomValues(new Uint8Array(16)), n => n.toString(16).padStart(2,'0')).join('');
+      submission = {name,note,id};
+    }
+    const controller = new AbortController();
+    const timeout = setTimeout(()=>controller.abort(),35000);
+    save.disabled = send.disabled = busy = true;
+    get('author').readOnly = get('words').readOnly = true;
+    status.textContent = 'Saving your note…';
+    try {
+      const response = await fetch(endpoint,{method:'POST',body:JSON.stringify(submission),
+        headers:{'Content-Type':'text/plain;charset=utf-8'},credentials:'omit',referrerPolicy:'no-referrer',signal:controller.signal});
+      if (!response.ok || (await response.json()).ok !== true) throw Error('No confirmation');
+      status.textContent = 'Thank you! Your note was saved to our guestbook.';
+      form.reset();
+      document.querySelector('.note-preview').hidden = true;
+      submission = null;
+    } catch {
+      status.textContent = 'We couldn’t confirm the save. Please try again or share your note directly.';
+    } finally {
+      clearTimeout(timeout);
+      save.disabled = send.disabled = busy = false;
+      get('author').readOnly = get('words').readOnly = false;
+    }
+  });
+  send.addEventListener('click', async () => {
+    if (!form.reportValidity()) return;
     status.textContent = '';
     if (!navigator.share) {
       status.textContent = 'Choose the couple’s email address and send, or copy the note to your messaging app.';

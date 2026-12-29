@@ -1,0 +1,39 @@
+(() => {
+  const home = document.getElementById('invitation');
+  const button = document.getElementById('petal-control');
+  const layer = home.querySelector('.petals');
+  const petals = Array.from(layer.children);
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
+  let running = !reduced.matches;
+  let frame = 0, elapsed = 0, last = 0, height = 0;
+  function draw(now) {
+    if (last) elapsed += Math.min(now - last, 80);
+    last = now;
+    petals.forEach((p, i) => {
+      const phase = (elapsed / (7800 + i % 5 * 820) + (i * .618 + .1) % 1) % 1;
+      const x = 17 * Math.sin(phase * Math.PI * 2 + i);
+      const y = phase * (height + 56);
+      const angle = phase * 340 + i * 37;
+      p.style.transform = 'translate3d(' + x + 'px,' + y + 'px,0) rotate(' + angle + 'deg)';
+      p.style.opacity = String(Math.min(.93,phase * 9,(1 - phase) * 7));
+    });
+    frame = requestAnimationFrame(draw);
+  }
+  function sync() {
+    cancelAnimationFrame(frame);
+    last = 0;
+    height = layer.clientHeight || window.innerHeight;
+    button.textContent = running ? 'Pause petals' : 'Start petals';
+    if (running && !document.hidden && !home.hidden) frame = requestAnimationFrame(draw);
+  }
+  button.addEventListener('click', () => {running = !running;sync();});
+  const update = () => {running = !reduced.matches;sync();};
+  if (reduced.addEventListener) reduced.addEventListener('change',update);
+  else reduced.addListener(update);
+  window.addEventListener('pageshow',sync);
+  window.addEventListener('hashchange',sync);
+  window.addEventListener('resize',sync);
+  document.addEventListener('visibilitychange',sync);
+  new MutationObserver(sync).observe(home,{attributes:true,attributeFilter:['hidden']});
+  sync();
+})();

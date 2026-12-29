@@ -35,7 +35,7 @@
       button.setAttribute('aria-label', playing ? 'Pause slideshow' : 'Play slideshow');
     });
     heroPlay.textContent = playing ? 'Ⅱ Pause' : '▶ Play';
-    heroPlay.setAttribute('aria-label', (playing ? 'Pause slideshow' : 'Play slideshow') + (motion.matches ? '' : ' and petals'));
+    heroPlay.setAttribute('aria-label', (playing ? 'Pause slideshow' : 'Play slideshow'));
     document.getElementById('invitation').setAttribute('data-playing',String(playing));
     filmPlay.textContent = filmPlaying ? 'Ⅱ  Pause slideshow' : '▶  Play slideshow';
     if (document.hidden || document.getElementById('photo-viewer').open) return;
