@@ -142,11 +142,6 @@
       selectTab(target);
     });
   });
-  document.querySelector('.seat-link').addEventListener('click', event => {
-    event.preventDefault();
-    selectTab(1);
-    document.getElementById('guest-name').focus();
-  });
   document.querySelectorAll('.dock a').forEach(link => link.addEventListener('click', event => {
     if (link.hash === location.hash) { event.preventDefault(); renderTab(); }
   }));

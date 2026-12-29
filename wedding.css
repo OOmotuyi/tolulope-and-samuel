@@ -310,3 +310,32 @@
     .vows .hero-photo {left:0;bottom:34%}
   }
 }
+
+/* Wedding party: warm ivory paper, plum type and champagne accents */
+.party-page .backlinks,.party-page #offline-state{background:#fffaf5;color:#633650}
+.party-page .backlinks a{color:#52233f}
+.party-page .spotlight{
+  color:#4d213d;background:radial-gradient(ellipse at 50% 18%,#fffefa 8%,#fff9f3 52%,#f8e8e9 100%);
+}
+.party-page .spotlight h1{color:#4d213d}
+.party-page .spotlight p{color:#694458}
+.party-page .kicker,.party-page .party-list small{color:#814d23}
+.party-page .kicker:before,.party-page .kicker:after{
+  content:"";display:inline-block;vertical-align:middle;width:36px;height:1px;background:#cba06f;margin:0 12px;
+}
+.party-page .party-list li{
+  background:#fffefd;border:1px solid #e7cdae;box-shadow:0 5px 18px #55213d0c;
+  border-radius:clamp(58px,13vw,100px) clamp(58px,13vw,100px) 12px 12px;
+}
+.party-page .party-list li span{
+  height:clamp(94px,28vw,174px);outline:1px solid #c59559;outline-offset:4px;
+}
+.party-page .spotlight>.wish-link{
+  display:inline-flex;align-items:center;margin-top:30px;min-height:46px;padding:10px 26px;
+  background:#582643;color:#fffaf4;text-decoration:none;border-radius:28px;font:500 15px var(--sans);
+}
+.party-page .memory-links{background:#f8e8e9;padding-top:0}
+.party-page .memory-links .wish-link{background:#fffaf5;color:#50213e;border-color:#d8b78c}
+.party-page .memory-links .wish-link:hover{background:#fff}
+.party-page .memory-links svg{stroke:#8c5528}
+.party-page a:focus-visible{outline:2px solid #89531c;outline-offset:3px}
