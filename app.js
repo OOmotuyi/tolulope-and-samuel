@@ -30,6 +30,13 @@
       const article = document.createElement('article'); article.className = 'result-card';
       const detail = document.createElement('div'), heading = document.createElement('h2'), caption = document.createElement('p'), link = document.createElement('a');
       heading.textContent = match.name;
+      if (matches.length === 1 && !match.possible) {
+        article.classList.add('keepsake-seat');
+        const hello = document.createElement('span');
+        hello.className = 'salutation';
+        hello.textContent = 'Welcome,';
+        detail.append(hello);
+      }
       caption.textContent = (match.possible ? 'Possible match · ' : '') + (match.size > 1 ? 'Family / party booking · ' + match.size + ' guests' : 'A seat saved for you');
       link.className = 'result-link'; link.href = '#table-' + match.table; link.textContent = 'See everyone at this table'; link.addEventListener('click', showChart);
       detail.append(heading, caption, link);
@@ -73,8 +80,10 @@
 (() => {
   const tabs = [...document.querySelectorAll('.event-tabs [role="tab"]')];
   function renderTab() {
-    const welcome = !location.hash || location.hash === '#welcome-links';
-    const program = location.hash === "#program" || (location.hash === "#event-tabs" && !document.getElementById("program-panel").hidden);
+    const welcome = ['', '#home'].includes(location.hash) || location.hash === '#welcome-links';
+    const destination = location.hash.slice(1);
+    const section = ['service','reception'].includes(destination);
+    const program = section || location.hash === "#program"  || (location.hash === "#event-tabs" && !document.getElementById("program-panel").hidden);
     const invitation = document.getElementById('invitation');
     const leavingWelcome = !invitation.hidden && !welcome;
     invitation.hidden = !welcome;
@@ -92,6 +101,18 @@
       window.scrollTo({top:0,behavior:'instant'});
       tabs[program ? 0 : 1].focus({preventScroll:true});
     }
+    if (section) {
+      const target = document.getElementById(destination);
+      target.focus({preventScroll:true});
+      target.scrollIntoView({block:'start',behavior:'instant'});
+    } else if (['home','seating','program'].includes(destination)) {
+      window.scrollTo({top:0,behavior:'instant'});
+    }
+    const key = welcome ? 'home' : program ? (destination === 'reception' ? 'reception' : 'service') : 'seating';
+    document.querySelectorAll('.dock a').forEach(link => {
+      if (link.hash === '#' + key) link.setAttribute('aria-current', 'location');
+      else link.removeAttribute('aria-current');
+    });
     if (/^#table-\d+$/.test(location.hash)) {
       if (document.getElementById('chart-section').hidden) document.getElementById('browse').click();
       document.getElementById(location.hash.slice(1))?.scrollIntoView();
@@ -117,14 +138,37 @@
     selectTab(1);
     document.getElementById('guest-name').focus();
   });
+  document.querySelectorAll('.dock a').forEach(link => link.addEventListener('click', event => {
+    if (link.hash === location.hash) { event.preventDefault(); renderTab(); }
+  }));
   window.addEventListener('hashchange', renderTab);
   renderTab();
 })();
 
 document.querySelectorAll('.program-jump button').forEach(button => {
   button.addEventListener('click', () => {
+    if (location.hash !== '#' + button.dataset.jump) {
+      location.hash = button.dataset.jump;
+      return;
+    }
     const section = document.getElementById(button.dataset.jump);
     section.focus({preventScroll:true});
     section.scrollIntoView({block:'start'});
+  });
+});
+
+// A guest's place marker stays local to the open page.
+let markedEvent;
+document.querySelectorAll('.order > li').forEach(row => {
+  const control = document.createElement('button');
+  control.type = 'button';
+  control.setAttribute('aria-pressed','false');
+  control.append(row.firstElementChild);
+  row.append(control);
+  control.addEventListener('click', () => {
+    const selected = markedEvent !== control;
+    markedEvent?.setAttribute('aria-pressed','false');
+    markedEvent = selected ? control : null;
+    control.setAttribute('aria-pressed', String(selected));
   });
 });

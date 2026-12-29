@@ -347,3 +347,88 @@ body:has(#photo-viewer[open]){overflow:hidden}
 .song-order li:not(:last-child):after{content:" →";color:#864162;margin-left:6px}
 .day-book:focus{outline:none}
 .order summary:after{white-space:nowrap}
+
+/* Wedding portrait and invitation */
+.dock,.petals{display:none}
+@media screen{
+  .mast{position:absolute;inset:0 0 auto;z-index:3;width:100%;padding:14px 5%;pointer-events:none;background:linear-gradient(#260d24c9,transparent);color:var(--cream);text-shadow:0 1px 5px #271527}
+  .vows{display:flex;flex-direction:row;width:100%;min-height:100vh;min-height:100svh;padding:105px 0 56px;gap:0;background:var(--wine)}
+  .vows:after,.hero-photo:before,.spark{display:none}
+  .vows:before{left:-5%;bottom:-8%;opacity:.19}
+  .vows .hero-photo{position:absolute;inset:0 0 0 36%;width:auto;max-width:none;box-shadow:none;animation:none}
+  .hero-photo .portrait-open{height:100%;aspect-ratio:auto;overflow:hidden}
+  .hero-photo .portrait-open img{border-radius:0}
+  .hero-photo:after{inset:0;z-index:1;border:none;border-radius:0;background:linear-gradient(90deg,var(--wine),transparent 48%),linear-gradient(0deg,#240d234d,transparent 25%)}
+  .vows .hero-play,.vows .portrait-open span{left:auto;right:22px;bottom:22px;width:44px;height:44px;line-height:42px}
+  .vows .hero-play{right:76px}
+  .vows .greeting{position:relative;z-index:2;width:50%;padding:0 3%;pointer-events:none;text-shadow:0 2px 16px #230a1f77}
+  .greeting .invitation-links{pointer-events:auto;text-shadow:none}
+  .greeting .gather{max-width:34ch;margin:24px auto;font:italic clamp(19px,1.6vw,26px)/1.35 var(--display);text-wrap:balance}
+  .greeting .salutation{font-size:clamp(10px,.95vw,14px);letter-spacing:.16em}
+  .greeting #couple-names{font-size:8.1vw;line-height:.98}
+  .greeting #couple-names span:first-child{display:block;padding-right:.5em}
+  .greeting #couple-names em{margin-left:.6em;font-size:.6em}
+  .invitation-links a:last-child{background:#39172f99}
+  .invitation-links a:last-child:hover{background:var(--gold)}
+  .guide{font:14px/1.5 var(--sans);color:var(--muted);margin:-8px 0 18px}
+  .order>li{grid-template-columns:36px minmax(0,1fr);gap:10px;align-items:center;position:relative;padding:0;border:0}
+  .order>li:not(:last-child):after{content:"";position:absolute;top:50%;height:100%;left:17px;width:1px;background:#cda875}
+  .order>li:before{z-index:1;border:1px solid #cda875;background:#fffdfb;border-radius:50%;width:34px;height:34px;display:grid;place-items:center}
+  .order button{display:flex;align-items:center;justify-content:space-between;text-align:left;font:inherit;color:inherit;border:0;border-bottom:1px solid #ecded8;background:transparent;min-height:58px;padding:12px 10px;cursor:pointer;gap:6px}
+  .order button:after{content:"✧";color:#96652d;font-size:19px}
+  .order button:hover{background:#faf2ed}
+  .order button[aria-pressed=true]{color:var(--cream);background:var(--plum);border-radius:6px}
+  .order button[aria-pressed=true]:after{content:"✦";color:var(--gold)}
+  .result-card.keepsake-seat{background:radial-gradient(ellipse at top right,#69335a,var(--wine) 72%);padding:26px 20px;outline:1px solid #efccb08a;outline-offset:-7px;text-align:left}
+  .keepsake-seat .salutation{display:block;margin:0 0 6px;font-size:11px}
+  .keepsake-seat h2,.keepsake-seat .table-badge strong{color:var(--cream);font-family:var(--display)}
+  .keepsake-seat h2{font-size:clamp(23px,4vw,34px);line-height:1.1}
+  .keepsake-seat p,.keepsake-seat .table-badge span,.keepsake-seat a.result-link,.keepsake-seat .salutation{color:var(--gold)}
+  .keepsake-seat .table-badge{padding:0 0 0 8px;border-color:#efccb066}
+  .keepsake-seat .table-badge strong{font-size:clamp(48px,10vw,74px)}
+}
+@media screen and (max-width:950px){
+  :root{--dock:calc(64px + env(safe-area-inset-bottom,0px))}
+  html{scroll-padding-bottom:var(--dock)}
+  body{padding-bottom:var(--dock)}
+  .vows{min-height:calc(100svh - var(--dock))}
+  .dock{display:grid;grid-template-columns:1fr 1.15fr 1.15fr 1.35fr;position:fixed;inset:auto 0 0;z-index:15;height:var(--dock);padding:0 3px env(safe-area-inset-bottom,0px);background:#fffbf7;border-top:1px solid #ddc5bc;box-shadow:0 -6px 18px #3015280b}
+  .dock a{display:flex;flex-direction:column;gap:4px;justify-content:center;align-items:center;text-decoration:none;font:550 clamp(11px,2.9vw,14px) var(--sans);color:var(--plum);border-top:3px solid transparent}
+  .dock svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linejoin:round;stroke-linecap:round}
+  .dock [aria-current]{border-color:#905e34;background:linear-gradient(#f7e6dc,transparent)}
+  .event-tabs{position:static}
+  html{scroll-padding-top:12px}
+  .greeting .invitation-links a{padding-inline:5px;flex:1}
+}
+@media screen and (max-width:760px) and (orientation:portrait),screen and (max-width:560px){
+  .vows{flex-direction:column;justify-content:flex-end;padding:0 0 24px;min-height:max(576px,calc(100svh - var(--dock)))}
+  .vows .hero-photo{inset:0 0 27%}
+  .hero-photo:after{background:linear-gradient(0deg,var(--wine) 1%,#39172fbd 20%,transparent 56%)}
+  .vows .hero-play,.vows .portrait-open span{top:76px;bottom:auto;right:14px}
+  .vows .hero-play{right:auto;left:14px}
+  .vows .greeting{width:100%;padding:0 5%}
+  .greeting .salutation{margin-bottom:10px;font-size:clamp(9px,2.45vw,12px);letter-spacing:.13em;color:var(--cream)}
+  .greeting #couple-names{font-size:min(10vw,65px);line-height:1.1}
+  .greeting #couple-names span:first-child{display:inline;padding:0}
+  .greeting #couple-names em{margin:0;font-size:.8em}
+  .greeting .gather{margin:12px auto 18px;font-size:clamp(17px,4.65vw,22px);line-height:1.23}
+  .mast{padding:12px 4%;letter-spacing:.08em}
+  .greeting .invitation-links a{font-size:clamp(13px,3.5vw,16px)}
+  .vows:before{display:none}
+}
+@media screen and (prefers-reduced-motion:no-preference){
+  .petals{display:block;position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:1}
+  .petals i{position:absolute;top:-20px;left:7%;width:10px;height:16px;border-radius:96% 10% 86% 28%;background:linear-gradient(140deg,#fff3dd,#df9cb6);animation:drift 13s -3s linear infinite}
+  .petals i:nth-child(2){left:19%;animation-delay:-10s}
+  .petals i:nth-child(3){left:36%;animation-delay:-6s}
+  .petals i:nth-child(4){left:50%;animation-duration:16s}
+  .petals i:nth-child(5){left:65%;animation-delay:-4s}
+  .petals i:nth-child(6){left:78%;animation-delay:-8s}
+  .petals i:nth-child(7){left:87%;animation-duration:11s}
+  .petals i:nth-child(8){left:94%;animation-delay:-11s}
+  @keyframes drift{0%{opacity:0}20%{opacity:.7}55%{transform:translate(-32px,52vh) rotate(160deg) rotateY(68deg)}100%{transform:translate(22px,110vh) rotate(370deg);opacity:0}}
+  .portrait-open img.featured{animation:portraitZoom 7s ease-out both}
+  @keyframes portraitZoom{to{transform:scale(1.055)}}
+  .vows:has(.hero-play[aria-label="Play slideshow"]) :is(.petals i,img.featured){animation-play-state:paused}
+  .greeting #couple-names{animation:arrive 1.15s ease-out both}
+}
