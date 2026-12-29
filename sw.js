@@ -1,8 +1,8 @@
 const prefix = 'ts-wedding-';
-const version = prefix + '20261229-v2';
+const version = prefix + '20261229-v3';
 const scope = self.registration.scope;
 const paths = [
-  'index.html','thank-you.html','style.css','memories.css','app.js','core.js',
+  'index.html','wedding-party.html','thank-you.html','style.css','memories.css','app.js','core.js',
   'snapshot.js','config.js','gallery.js','memories.js','wedding.js','wedding.css',
   'assets/fonts/regular.woff','assets/fonts/italic.woff','assets/monogram.svg',
   'assets/sprig.svg','assets/wedding-party.webp', ...[7802,7812,7848,7949,7975,8051,8079,8083].map(n=>'assets/tee-'+n+'.webp')

@@ -19,8 +19,7 @@
       if (link || e.target===menu) menu.close();
       if(link && link.pathname===location.pathname && link.hash===location.hash){
         e.preventDefault();
-        if(link.hash==='#party')document.getElementById('party').scrollIntoView();
-        else window.scrollTo({top:0,behavior:'instant'});
+        window.scrollTo({top:0,behavior:'instant'});
       }
     });
     window.addEventListener('hashchange',()=>{if(menu.open)menu.close()});
