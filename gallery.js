@@ -55,10 +55,7 @@
     if(!home.hidden) { prepare(index-1); thumbnails(); }
   }
   const motion = matchMedia('(prefers-reduced-motion: reduce)');
-  const film = document.querySelector('.film');
-  const filmPlay = document.querySelector('.film-play');
   const program = document.getElementById('program-panel');
-  let filmPlaying = true;
   let dragged = false;
   let index = 0, playing = true, timer, start;
   const markers = slides.map((slide, i) => {
@@ -75,11 +72,8 @@
     playback.textContent = playing ? "Ⅱ" : "▶";
     playback.setAttribute("aria-label", playing ? "Pause slideshow" : "Play slideshow");
     document.getElementById('invitation').setAttribute('data-playing',String(playing));
-    filmPlay.textContent = filmPlaying ? 'Ⅱ  Pause slideshow' : '▶  Play slideshow';
     if (document.hidden || document.getElementById('photo-viewer').open) return;
-    if (!program.hidden && filmPlaying) {
-      timer = setTimeout(() => moveFilm(1), 5000);
-    } else if (playing && !document.getElementById('invitation').hidden) {
+    if (playing && !document.getElementById('invitation').hidden) {
       ahead=setTimeout(()=>prepare(index),limited?2300:1300);
       timer = setTimeout(() => show(index+1), 3800);
     }
@@ -183,7 +177,6 @@
   }
   hero.addEventListener('click',e=>{ if(!dragged || !e.detail) openPhoto(portraits[(index+slides.length-1)%slides.length]); });
   stage.addEventListener('click',e=>{ if(!dragged || !e.detail) openPhoto(slides[index]); });
-  document.querySelectorAll('.film-photo').forEach(btn=>btn.addEventListener('click',()=>openPhoto(btn.querySelector('img'))));
   viewer.querySelector('.viewer-close').addEventListener('click',()=>viewer.close());
   viewer.addEventListener('close',schedule);
   viewer.addEventListener('click',e=>{ if(e.target===viewer) viewer.close(); });
@@ -199,23 +192,4 @@
     firstX=undefined;
   });
   window.addEventListener('hashchange',()=>{ ++pending; if(viewer.open) viewer.close(); route(); schedule(); });
-  function moveFilm(direction) {
-    const max = film.scrollWidth - film.clientWidth;
-    const step = film.firstElementChild.offsetWidth + 12;
-    if (direction > 0) film.scrollLeft = film.scrollLeft >= max - 2 ? 0 : film.scrollLeft + step;
-    else film.scrollLeft = film.scrollLeft <= 2 ? max : film.scrollLeft - step;
-    schedule();
-  }
-  filmPlay.addEventListener('click', () => {
-    filmPlaying = !filmPlaying;
-    schedule();
-  });
-  let scrolling;
-  film.addEventListener('scroll', ()=>{
-    clearTimeout(scrolling);
-    scrolling=setTimeout(schedule,120);
-  }, {passive:true});
-  document.querySelectorAll('.memories > button').forEach((button,i) => {
-    button.addEventListener('click', () => moveFilm(i ? 1 : -1));
-  });
 })();
