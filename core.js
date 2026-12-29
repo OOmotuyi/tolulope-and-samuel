@@ -13,7 +13,7 @@
         names.add(normalize(party.name));
         return { name: party.name.trim(), size: party.size, aliases: Array.isArray(party.aliases) ? party.aliases.filter(a => typeof a === 'string' && a.length < 150) : [] };
       });
-      if (parties.reduce((n, p) => n + p.size, 0) > (table.number === 1 ? 10 : table.number === 2 ? 11 : 8)) throw new Error('A table exceeds the current seating plan');
+      if (parties.reduce((n, p) => n + p.size, 0) > (table.number <= 2 ? 11 : 8)) throw new Error('A table exceeds the current seating plan');
       return { number: table.number, parties };
     }).sort((a, b) => a.number - b.number);
     return { schemaVersion: 1, tables, checkedAt: typeof payload.checkedAt === 'string' ? payload.checkedAt : '', source: payload.source === 'live' ? 'live' : 'snapshot' };
