@@ -9,11 +9,13 @@
   <link rel="icon" href="assets/monogram.svg">
   <link rel="stylesheet" href="style.css?v=grace-1">
   <link rel="stylesheet" href="memories.css?v=1">
-  <script src="memories.js?v=1" defer></script>
+  <script src="memories.js?v=2" defer></script>
+  <link rel="stylesheet" href="wedding.css?v=1">
+  <script src="wedding.js?v=1" defer></script>
 </head>
 <body class="thanks">
   <nav class="backlinks" aria-label="Wedding day">
-    <a href="./#home">Home</a><a href="./#program">Program</a><a href="./#seating">Find my seat</a>
+    <a href="./#home">Home</a><a href="./#party">Wedding Party</a><a href="./#program">Program</a><a href="./#seating">Find my seat</a>
   </nav>
   <main>
     <section class="note" aria-labelledby="note-title">
@@ -35,10 +37,15 @@
           <label for="author">Your name</label>
           <input id="author" autocomplete="name" required maxlength="90">
           <label for="words">Your message</label>
-          <textarea id="words" rows="5" required maxlength="1500" placeholder="Dear Tolulope and Samuel…"></textarea>
+          <textarea id="words" rows="5" required maxlength="1500" placeholder="My wish for you both is…"></textarea>
+          <div class="note-preview" hidden>
+            <em>Dear Tolulope &amp; Samuel,</em>
+            <p id="letter-text"></p>
+            <strong id="letter-signature"></strong>
+          </div>
           <button type="submit">Share your note</button>
           <button type="button" id="copy">Copy note</button>
-          <p class="explain">Choose Tolulope or Samuel in your messaging app to send your note. Nothing is posted publicly.</p>
+          <p class="explain">Choose Tolulope or Samuel in your messaging app to send your note. Only your chosen recipient receives it. This site does not save messages.</p>
           <p id="wish-status" role="status"></p>
         </form>
       </section>
@@ -55,5 +62,6 @@
     </div>
   </main>
   <footer><p>Tolulope <em>&amp;</em> Samuel</p><span>WEBSTER, TEXAS · DECEMBER 29, 2026</span></footer>
+<p id="offline-state" role="status"></p>
 </body>
 </html>

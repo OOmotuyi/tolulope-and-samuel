@@ -1,0 +1,28 @@
+#offline-state{margin:0;text-align:center;color:#f5dbc1;background:#39172f;font:13px/1.5 var(--sans);padding:12px 8px}
+#offline-state:empty{display:none}
+.spotlight{padding:clamp(34px,6vw,90px) 6%;text-align:center;position:relative;background:radial-gradient(ellipse at top,#633451,#39172f 85%);color:var(--cream)}
+.spotlight h2{font:clamp(39px,6vw,70px)/1.1 var(--display);letter-spacing:-.025em;margin:12px auto;color:var(--cream)}
+.spotlight p{margin:12px auto 28px;font:italic 21px/1.45 var(--display);max-width:43ch}
+.spotlight .kicker{color:var(--gold);font:600 11px var(--sans);letter-spacing:.18em;text-transform:uppercase}
+.party-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));max-width:760px;margin:28px auto 0;gap:14px;list-style:none;padding:0}
+.party-list li{display:grid;place-content:center;justify-items:center;gap:15px;padding:24px 10px;position:relative;border:1px solid #eccbad59;background:linear-gradient(150deg,#ffffff09,transparent);font:24px/1.2 var(--display)}
+ .party-list li span{width:clamp(94px,28vw,174px);aspect-ratio:1;border-radius:50%;display:block;background:url(assets/wedding-party.webp) 16.8% 5.15% / 471.56% auto no-repeat;outline:1px solid #e7bf90;outline-offset:5px}
+.party-list li:nth-child(even) span{background-position-x:72.47%}
+.party-list li:nth-child(3) span,.party-list li:nth-child(4) span{background-position-y:45.17%}
+.party-list li:nth-child(5) span,.party-list li:nth-child(6) span{background-position-y:85.2%}
+.party-list li strong{font-weight:400;align-self:center}
+.party-list li small{font:500 14px var(--sans);color:var(--gold)}
+.party-list li{grid-template-rows:auto 2.4em auto}
+.spotlight .wish-link{margin-top:18px}
+.note-preview{background:#fff9ed;color:var(--wine);border:1px solid #d8b999;padding:18px;margin:18px 0 6px;font:21px var(--display);overflow-wrap:anywhere}
+.note-preview p{white-space:pre-wrap}
+.note-preview strong{font:italic 21px var(--display)}
+@media(max-width:560px){
+ .thanks .backlinks{gap:11px}
+ .thanks .backlinks a{font-size:12px}
+ .welcome-extras{gap:0 8px}
+ .welcome-extras .wish-link{font-size:clamp(11px,3.2vw,14px);padding-inline:1px}
+ .party-list{gap:8px}
+ .party-list li{font-size:clamp(17px,4.6vw,22px);overflow-wrap:anywhere;padding:18px 4px;grid-template-rows:auto minmax(2.4em,auto) auto}
+}
+@media print{#offline-state,.spotlight{display:none}}

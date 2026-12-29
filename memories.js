@@ -2,7 +2,7 @@
   'use strict';
   const get = id => document.getElementById(id);
   const form = get('wish'), files = get('files'), share = get('share-media');
-  const message = () => get('words').value.trim() + '\n\n— ' + get('author').value.trim() + '\nTolulope & Samuel · December 29, 2026';
+  const message = () => 'Dear Tolulope & Samuel,\n\n' + get('words').value.trim() + '\n\n— ' + get('author').value.trim() + '\nTolulope & Samuel · December 29, 2026';
   const status = get('wish-status'), media = get('media-status');
   async function copyNote() {
     if (!form.reportValidity()) return;
@@ -17,6 +17,11 @@
   for (const id of ['author','words']) {
     const field = get(id);
     field.addEventListener('input', () => {
+      const words = get('words').value.trim();
+      const author = get('author').value.trim();
+      document.querySelector('.note-preview').hidden = !words;
+      get('letter-text').textContent = words;
+      get('letter-signature').textContent = author ? '— ' + author : '';
       field.setCustomValidity(field.value.trim() ? '' : 'Please fill in this field.');
       status.textContent = '';
     });

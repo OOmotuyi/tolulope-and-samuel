@@ -84,7 +84,7 @@
 (() => {
   const tabs = [...document.querySelectorAll('.event-tabs [role="tab"]')];
   function renderTab() {
-    const welcome = ['', '#home'].includes(location.hash) || location.hash === '#welcome-links';
+    const welcome = ['', '#home', '#party'].includes(location.hash) || location.hash === '#welcome-links';
     const destination = location.hash.slice(1);
     const section = ['service','reception'].includes(destination);
     const program = section || location.hash === "#program"  || (location.hash === "#event-tabs" && !document.getElementById("program-panel").hidden);
@@ -105,7 +105,11 @@
       window.scrollTo({top:0,behavior:'instant'});
       tabs[program ? 0 : 1].focus({preventScroll:true});
     }
-    if (section) {
+    if (destination === 'party') {
+      const party = document.getElementById('party');
+      party.focus({preventScroll:true});
+      party.scrollIntoView({block:'start',behavior:'instant'});
+    } else if (section) {
       const target = document.getElementById(destination);
       target.focus({preventScroll:true});
       target.scrollIntoView({block:'start',behavior:'instant'});
