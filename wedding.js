@@ -38,9 +38,7 @@
     first.textContent='Our Thank You';
     second.href='thank-you.html#guestbook';
     second.textContent='Sign the Guestbook';
-    const extras=document.querySelectorAll('.welcome-extras a');
-    extras[0].href='#program';extras[0].textContent='Our Program';
-    extras[1].href='thank-you.html#memories';extras[1].textContent='Share Photos';
+    document.getElementById('invitation').setAttribute('data-celebrated','true');
     document.querySelector('.letter p').textContent='Some of you have known us since we were little. Others joined us along the way. Seeing you together on our wedding day was a gift we’ll always treasure.';
   }
   refresh();

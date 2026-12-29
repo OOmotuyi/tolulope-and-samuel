@@ -92,6 +92,8 @@
     const destination = location.hash.slice(1);
     const section = ['service','reception'].includes(destination);
     const program = section || location.hash === "#program"  || (location.hash === "#event-tabs" && !document.getElementById("program-panel").hidden);
+    const panel = document.getElementById('program-panel');
+    panel.setAttribute('data-page',section ? destination : 'cover');
     const invitation = document.getElementById('invitation');
     const leavingWelcome = !invitation.hidden && !welcome;
     invitation.hidden = !welcome;
@@ -112,7 +114,7 @@
     if (section) {
       const target = document.getElementById(destination);
       target.focus({preventScroll:true});
-      target.scrollIntoView({block:'start',behavior:'instant'});
+      target.closest('.book-reader').scrollIntoView({block:'start',behavior:'instant'});
     } else if (['home','seating','program'].includes(destination)) {
       window.scrollTo({top:0,behavior:'instant'});
     }
