@@ -285,12 +285,24 @@
 
 /* A soft ivory wash over the couple's portrait on each program page. */
 @media screen{
-  .spread .day-book{isolation:isolate}
+  .spread .day-book{isolation:isolate;color:#32152c}
+  .spread #service{--portrait:url("assets/tee-7949.webp")}
+  .spread #reception{--portrait:url("assets/tee-8051.webp")}
+  .spread .order button{
+    font:500 clamp(20px,1.85vw,24px)/1.45 var(--serif);
+    min-height:54px;padding:11px 6px;gap:8px;border-bottom-color:#ad8b795e
+  }
+  .spread .order button[aria-pressed=false]{color:#301326}
+  .spread .order button[aria-pressed=true]{color:#fffaf0;background:#49213f}
+  .spread .order>li:before{font:600 15px var(--sans);color:#603827}
+  .spread .interlude{font:italic 20px/1.5 var(--serif);color:#39172f}
+  .spread .order button:after{flex-shrink:0;color:currentColor}
+  .spread .order button span{overflow-wrap:anywhere}
   .spread .page-portrait{
     position:absolute;inset:0 0 auto;z-index:-1;pointer-events:none;
     width:100%;aspect-ratio:2/3;max-height:100%;border-radius:inherit;
-    background:url("assets/tee-8079.webp") center 28% / cover no-repeat;
-    opacity:.19;filter:saturate(.65);
+    background:var(--portrait) center 28% / cover no-repeat;
+    opacity:.15;filter:saturate(.55);
     -webkit-mask-image:linear-gradient(transparent,#000 18%,#000 62%,transparent);
     mask-image:linear-gradient(transparent,#000 18%,#000 62%,transparent)
   }
