@@ -372,13 +372,6 @@ body:has(#photo-viewer[open]){overflow:hidden}
   .invitation-links a:last-child:hover{background:var(--gold)}
   .guide{font:14px/1.5 var(--sans);color:var(--muted);margin:-8px 0 18px}
   .order>li{grid-template-columns:36px minmax(0,1fr);gap:10px;align-items:center;position:relative;padding:0;border:0}
-  .order>li:not(:last-child):after{content:"";position:absolute;top:50%;height:100%;left:17px;width:1px;background:#cda875}
-  .order>li:before{z-index:1;border:1px solid #cda875;background:#fffdfb;border-radius:50%;width:34px;height:34px;display:grid;place-items:center}
-  .order button{display:flex;align-items:center;justify-content:space-between;text-align:left;font:inherit;color:inherit;border:0;border-bottom:1px solid #ecded8;background:transparent;min-height:58px;padding:12px 10px;cursor:pointer;gap:6px}
-  .order button:after{content:"✧";color:#96652d;font-size:19px}
-  .order button:hover{background:#faf2ed}
-  .order button[aria-pressed=true]{color:var(--cream);background:var(--plum);border-radius:6px}
-  .order button[aria-pressed=true]:after{content:"✦";color:var(--gold)}
   .result-card.keepsake-seat{background:radial-gradient(ellipse at top right,#69335a,var(--wine) 72%);padding:26px 20px;outline:1px solid #efccb08a;outline-offset:-7px;text-align:left}
   .keepsake-seat .salutation{display:block;margin:0 0 6px;font-size:11px}
   .keepsake-seat h2,.keepsake-seat .table-badge strong{color:var(--cream);font-family:var(--display)}

@@ -166,18 +166,3 @@ document.querySelectorAll('.program-jump button').forEach(button => {
   });
 });
 
-// A guest's place marker stays local to the open page.
-let markedEvent;
-document.querySelectorAll('.order > li').forEach(row => {
-  const control = document.createElement('button');
-  control.type = 'button';
-  control.setAttribute('aria-pressed','false');
-  control.append(row.firstElementChild);
-  row.append(control);
-  control.addEventListener('click', () => {
-    const selected = markedEvent !== control;
-    markedEvent?.setAttribute('aria-pressed','false');
-    markedEvent = selected ? control : null;
-    control.setAttribute('aria-pressed', String(selected));
-  });
-});
