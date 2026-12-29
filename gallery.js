@@ -8,6 +8,7 @@
   const portraits = slides.map((slide,i) => {
     if (i === slides.length-1) return hero.querySelector('img');
     const portrait = slide.cloneNode(false);
+    portrait.loading = 'eager';
     portrait.className = '';
     hero.append(portrait);
     return portrait;
@@ -23,7 +24,7 @@
     const button = document.createElement('button');
     button.type = 'button';
     button.setAttribute('aria-label', 'Photo ' + (i+1) + ' of ' + slides.length);
-    button.addEventListener('click', () => show(i, true));
+    button.addEventListener('click', () => show(i));
     album.querySelector('.markers').append(button);
     return button;
   });
@@ -33,16 +34,18 @@
       button.textContent = playing ? 'Ⅱ' : '▶';
       button.setAttribute('aria-label', playing ? 'Pause slideshow' : 'Play slideshow');
     });
+    heroPlay.textContent = playing ? 'Ⅱ Pause' : '▶ Play';
+    heroPlay.setAttribute('aria-label', playing ? 'Pause slideshow and petals' : 'Play slideshow and petals');
+    document.getElementById('invitation').setAttribute('data-playing',String(playing));
     filmPlay.textContent = filmPlaying ? 'Ⅱ  Pause slideshow' : '▶  Play slideshow';
     if (document.hidden || document.getElementById('photo-viewer').open) return;
     if (!program.hidden && filmPlaying) {
       timer = setTimeout(() => moveFilm(1), 5000);
     } else if (playing && !document.getElementById('invitation').hidden) {
-      timer = setTimeout(() => show(index+1), 5000);
+      timer = setTimeout(() => show(index+1), 3800);
     }
   }
-  function show(n, manual=false) {
-    if (manual) playing = false;
+  function show(n) {
     index = (n + slides.length) % slides.length;
     slides.forEach((slide,i) => {
       const offset = (i-index+slides.length) % slides.length;
@@ -57,20 +60,19 @@
     schedule();
   }
   album.querySelectorAll('[data-step]').forEach(btn =>
-    btn.addEventListener('click', () => show(index + Number(btn.dataset.step), true)));
+    btn.addEventListener('click', () => show(index + Number(btn.dataset.step))));
   [playback,heroPlay].forEach(button => button.addEventListener('click', () => { playing = !playing; schedule(); }));
   [album,hero].forEach(panel => panel.addEventListener('keydown', e => {
     if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
-      e.preventDefault(); show(index + (e.key === 'ArrowRight' ? 1 : -1), true);
+      e.preventDefault(); show(index + (e.key === 'ArrowRight' ? 1 : -1));
     }
   }));
   [stage,hero].forEach(surface => {
     surface.addEventListener('pointerdown', e => {
       if (!e.isPrimary) return;
-      surface.setPointerCapture(e.pointerId);
+      surface.setPointerCapture?.(e.pointerId);
       dragged = false;
       start = e.clientX;
-      clearTimeout(timer);
     });
     surface.addEventListener('pointercancel', () => { start=undefined; schedule(); });
     surface.addEventListener('pointerup', e => {
@@ -78,11 +80,17 @@
       const dx = e.clientX-start;
       start = undefined;
       dragged = Math.abs(dx)>12;
-      if (Math.abs(dx)>35) show(index + (dx<0 ? 1 : -1),surface === stage);
+      if (Math.abs(dx)>35) show(index + (dx<0 ? 1 : -1));
       else schedule();
     });
   });
-  motion.addEventListener('change', () => { if (motion.matches) playing=filmPlaying=false; schedule(); });
+  function updateMotion() {
+    playing=filmPlaying=!motion.matches;
+    schedule();
+  }
+  if (motion.addEventListener) motion.addEventListener('change',updateMotion);
+  else motion.addListener(updateMotion);
+  window.addEventListener('pageshow',schedule);
   document.addEventListener('visibilitychange',schedule);
   show(0);
   const viewer = document.getElementById('photo-viewer');

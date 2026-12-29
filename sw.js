@@ -1,5 +1,5 @@
 const prefix = 'ts-wedding-';
-const version = prefix + '20261229-v1';
+const version = prefix + '20261229-v2';
 const scope = self.registration.scope;
 const paths = [
   'index.html','thank-you.html','style.css','memories.css','app.js','core.js',

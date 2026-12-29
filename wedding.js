@@ -11,6 +11,20 @@
     }).catch(()=>{ready.textContent='Connect to the internet to see the latest version.'});
   }
   if (!document.getElementById('invitation')) return;
+  const menu = document.getElementById('more-menu');
+  if (menu) {
+    document.getElementById('more-open').addEventListener('click',()=>menu.showModal());
+    menu.addEventListener('click',e=>{
+      const link=e.target.closest('a');
+      if (link || e.target===menu) menu.close();
+      if(link && link.pathname===location.pathname && link.hash===location.hash){
+        e.preventDefault();
+        if(link.hash==='#party')document.getElementById('party').scrollIntoView();
+        else window.scrollTo({top:0,behavior:'instant'});
+      }
+    });
+    window.addEventListener('hashchange',()=>{if(menu.open)menu.close()});
+  }
   // Webster, Texas is on Central Standard Time in December.
   const end = Date.parse('2026-12-29T20:00:00-06:00');
   let timer;
