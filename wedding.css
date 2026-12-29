@@ -132,3 +132,40 @@
  .seat-actions .browse-button,.seat-actions a{font-size:clamp(12px,3.55vw,15px)}
 }
 @media screen and (max-height:520px) and (max-width:700px){.setting{height:84px}}
+
+/* Program cover */
+@media screen{
+  #program-panel{padding-top:0}
+  .program-card{margin:0 auto 26px;grid-template-columns:45% minmax(0,1fr)}
+  .program-card .setting img{object-position:50% 58%}
+  .program-intro{text-align:center;align-self:center;padding:clamp(26px,3.6vw,44px) clamp(18px,3vw,38px)}
+  .program-intro .eyebrow{font:600 12px/1.5 var(--sans);letter-spacing:.19em;text-transform:uppercase;color:#84543d;margin:0 0 10px}
+  .program-intro h1{font:clamp(42px,5.1vw,66px)/1.06 var(--display);letter-spacing:-.045em;color:var(--plum);margin:0 0 14px;text-wrap:balance}
+  .program-intro h1 em{color:#8b4867}
+  .program-date{font:500 15px/1.5 var(--sans);color:#674457;margin:0}
+  .program-date:after{content:"";display:block;width:70px;height:1px;background:#c99e71;margin:17px auto}
+  .program-intro .venue{font:26px/1.15 var(--display);margin:0 0 5px;color:var(--plum)}
+  .program-intro .address{font:14px/1.45 var(--sans);color:#66515e}
+  .program-intro .program-jump{margin:22px auto 0;display:grid;grid-template-columns:1fr 1fr;max-width:415px;gap:10px}
+  .program-intro .program-jump button{min-height:50px;font:550 15px var(--sans);border-radius:9px;border:1px solid var(--plum);padding:8px;background:var(--plum);color:#fffaf7}
+  .program-intro .program-jump button:last-child{color:var(--plum);background:#fff8f1}
+  .program-intro .program-jump button:hover{background:#653457;color:white}
+  .program-jump span{margin-left:5px}
+  #program-panel .day-book{border-radius:14px;max-width:1090px}
+  #program-panel .day-book h2{margin-bottom:16px}
+}
+@media screen and (max-width:700px){
+  #program-panel .program-home{margin-bottom:3px}
+  .program-card{margin-bottom:16px;max-width:570px}
+  .program-card .setting{height:clamp(138px,41vw,238px)}
+  .program-card .setting img{object-position:50% 62%}
+  .program-intro{padding:18px 14px}
+  .program-intro .eyebrow{font-size:10px;margin-bottom:6px}
+  .program-intro h1{font-size:clamp(34px,9.8vw,51px);margin-bottom:8px}
+  .program-date{font-size:14px}
+  .program-date:after{margin:10px auto}
+  .program-intro .venue{font-size:22px}
+  .program-intro .address{font-size:13px}
+  .program-intro .program-jump{margin-top:15px;gap:8px}
+  .program-intro .program-jump button{padding:6px 3px;font-size:14px}
+}
