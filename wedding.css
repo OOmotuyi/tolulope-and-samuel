@@ -301,3 +301,12 @@
     mask-image:linear-gradient(transparent,#000 18%,#000 62%,transparent)
   }
 }
+
+/* Legacy mobile browsers without CSS inset shorthand */
+@supports not (inset:0) {
+  .vows .hero-photo {top:0;right:0;bottom:0;left:36%}
+  .vows .hero-photo .portrait-open,.hero-photo .portrait-open img,.vows .petals,.vows .hero-photo:after {top:0;right:0;bottom:0;left:0}
+  @media (max-width:760px) and (orientation:portrait),(max-width:560px) {
+    .vows .hero-photo {left:0;bottom:34%}
+  }
+}
