@@ -17,9 +17,9 @@
   const film = document.querySelector('.film');
   const filmPlay = document.querySelector('.film-play');
   const program = document.getElementById('program-panel');
-  let filmPlaying = !motion.matches;
+  let filmPlaying = true;
   let dragged = false;
-  let index = 0, playing = !motion.matches, timer, start;
+  let index = 0, playing = true, timer, start;
   const markers = slides.map((slide, i) => {
     const button = document.createElement('button');
     button.type = 'button';
@@ -35,7 +35,7 @@
       button.setAttribute('aria-label', playing ? 'Pause slideshow' : 'Play slideshow');
     });
     heroPlay.textContent = playing ? 'Ⅱ Pause' : '▶ Play';
-    heroPlay.setAttribute('aria-label', playing ? 'Pause slideshow and petals' : 'Play slideshow and petals');
+    heroPlay.setAttribute('aria-label', (playing ? 'Pause slideshow' : 'Play slideshow') + (motion.matches ? '' : ' and petals'));
     document.getElementById('invitation').setAttribute('data-playing',String(playing));
     filmPlay.textContent = filmPlaying ? 'Ⅱ  Pause slideshow' : '▶  Play slideshow';
     if (document.hidden || document.getElementById('photo-viewer').open) return;
@@ -85,7 +85,7 @@
     });
   });
   function updateMotion() {
-    playing=filmPlaying=!motion.matches;
+    // Preserve the guest’s play/pause choice when motion preferences change.
     schedule();
   }
   if (motion.addEventListener) motion.addEventListener('change',updateMotion);

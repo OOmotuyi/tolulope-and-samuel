@@ -56,7 +56,9 @@
   .invitation[data-playing=false] .vows .petals i,.invitation[data-playing=false] .vows .featured{animation-play-state:paused}
 }
 @media(prefers-reduced-motion:reduce){
-  .invitation:not([data-playing=true]) .petals i{animation-play-state:paused}
+  .invitation .vows .petals i{animation-play-state:paused}
+  .film{scroll-behavior:auto!important;scroll-snap-type:none}
+  .invitation .photo-stage img,.invitation .portrait-open img{transition:none!important;animation:none!important}
 }
 @media screen and (max-width:950px){
   .dock{grid-template-columns:.82fr 1.22fr 1.23fr 1fr .77fr}
