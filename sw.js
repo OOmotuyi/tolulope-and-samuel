@@ -1,5 +1,5 @@
 const prefix='ts-wedding-';
-const version=prefix+'20261229-v21';
+const version=prefix+'20261229-v22';
 const url=path=>new URL(path,self.registration.scope).href;
 const pages=['index.html','thank-you.html','wedding-party.html'];
 const photos=[7848,8051,7812,7949,7802,8079,7975,8083].map(n=>'tee-'+n+'.webp');
