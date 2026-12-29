@@ -24,13 +24,13 @@
     if (!matches.length) { message.textContent = 'We couldn’t find that name. Try your family’s surname, or ask an usher to help you find your seat.'; results.append(message); return; }
     const duplicates = new Set(matches.map(p => core.normalize(p.name))).size < matches.length;
     if (duplicates) { message.classList.add('warning'); message.textContent = 'This family has seats at more than one table. Please ask an usher which group you’re in.'; results.append(message); }
-    else if (matches.length > 1) { message.textContent = 'Select the booking that matches your name or family.'; results.append(message); }
+    else if (matches.length > 1) { message.textContent = 'Find your booking below or type more letters to narrow the list.'; results.append(message); }
     else if (matches[0].possible) { message.classList.add('warning'); message.textContent = 'Possible match — please confirm the name below, or ask an usher.'; results.append(message); }
     for (const match of matches.slice(0, 30)) {
       const article = document.createElement('article'); article.className = 'result-card';
       const detail = document.createElement('div'), heading = document.createElement('h2'), caption = document.createElement('p'), link = document.createElement('a');
       heading.textContent = match.name;
-      if (matches.length === 1 && !match.possible) {
+      if (!match.possible) {
         article.classList.add('keepsake-seat');
         const hello = document.createElement('span');
         hello.className = 'salutation';
