@@ -186,14 +186,14 @@
 @media screen{
  #program-panel[data-page=cover] .book-reader,
  #program-panel:is([data-page=service],[data-page=reception]) .program-card{display:none}
- .book-reader{max-width:1180px;margin:0 auto;perspective:1800px}
+ .book-reader{max-width:1180px;margin:0 auto;perspective:1800px;background:#fff9ef;border-radius:20px;padding:14px clamp(6px,1.4vw,18px) 0;box-shadow:0 0 0 1px #dbc3a4}
  .page-links{display:flex;align-items:center;justify-content:center;gap:clamp(5px,2vw,22px);margin-bottom:12px}
  .page-links a,.turn,.close-book{display:inline-flex;align-items:center;justify-content:center;color:var(--plum);font:550 15px var(--sans);min-height:44px;padding:6px 14px;text-decoration:none;border-radius:24px}
  [data-page=service] .page-links a[href="#service"],[data-page=reception] .page-links a[href="#reception"],.turn{color:var(--cream);background:var(--plum)}
  .spread{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border:7px solid var(--wine);border-radius:18px;padding:3px;background:#bc9166;box-shadow:0 16px 36px #39172f26,0 4px #e4c6ab;perspective:1900px;align-items:stretch}
  #program-panel .spread .day-book{width:100%;margin:0;padding:36px clamp(22px,3vw,48px);border:0;outline:1px solid #dbbd997a;outline-offset:-12px;box-shadow:none}
- #program-panel .spread #service{border-radius:10px 0 0 10px;background:linear-gradient(90deg,#fffbf4 88%,#f8eddd 96%,#d4bda6);transform-origin:right center}
- #program-panel .spread #reception{border-radius:0 10px 10px 0;background:linear-gradient(90deg,#d4bda6,#faf1e3 4%,#fffbf4 12%);transform-origin:left center}
+ #program-panel .spread #service{border-radius:10px 0 0 10px;background:#fffaf0;box-shadow:inset -10px 0 14px -9px #bd9974;transform-origin:right center}
+ #program-panel .spread #reception{border-radius:0 10px 10px 0;background:#fffaf0;box-shadow:inset 10px 0 14px -9px #bd9974;transform-origin:left center}
  .spread .order>li{font-size:clamp(19px,1.7vw,23px)}
  .spread .order button{min-height:46px;padding:9px 6px}
  .spread .interlude{font:italic 22px/1.35 var(--display);padding:24px 8px}
@@ -205,7 +205,7 @@
  .spread{display:block;max-width:590px;margin:auto;border-width:4px;padding:2px}
  #program-panel .spread .day-book{padding:24px 16px 26px}
  [data-page=service] .spread #reception,[data-page=reception] .spread #service,.book-photo{display:none}
- #program-panel .spread #service,#program-panel .spread #reception{border-radius:12px;background:linear-gradient(90deg,#eddcc9,#fffbf4 6%,#fffbf4 98%,#f0ddc4)}
+ #program-panel .spread #service,#program-panel .spread #reception{border-radius:12px;background:#fffaf0;box-shadow:inset 6px 0 10px -8px #bd9974}
  .turn{display:inline-flex;margin:14px 0 4px;padding:10px 18px;position:relative;z-index:1}
  .page-links a{padding:5px clamp(6px,2.5vw,14px);font-size:clamp(12px,3.45vw,15px)}
  .spread .order>li{grid-template-columns:32px minmax(0,1fr);gap:5px}
@@ -216,7 +216,7 @@
  [data-page=service] .spread #service,[data-page=reception] .spread #reception{animation:openLeaf .55s ease-out both}
  [data-page=service] .spread #service{--tilt:48deg}
  [data-page=reception] .spread #reception{--tilt:-48deg}
- @keyframes openLeaf{from{transform:rotateY(var(--tilt));opacity:.35}to{transform:rotateY(0);opacity:1}}
+ @keyframes openLeaf{from{transform:rotateY(var(--tilt))}to{transform:rotateY(0)}}
 }
 @media print{.turn,.page-links,.close-book,.book-photo{display:none}}
 
