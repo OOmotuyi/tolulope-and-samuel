@@ -15,7 +15,7 @@
   <script src="core.js?v=seating-26-3" defer></script>
   <script src="app.js?v=book3" defer></script>
   <script src="gallery.js?v=auto4" defer></script>
-  <link rel="stylesheet" href="wedding.css?v=book3">
+  <link rel="stylesheet" href="wedding.css?v=open4">
   <script src="wedding.js?v=links2" defer></script>
 </head>
 <body>
@@ -86,23 +86,24 @@
   </div>
   <section id="program-panel" role="tabpanel" aria-labelledby="program-tab" tabindex="0" hidden>
     <a class="program-home" href="#home"><span aria-hidden="true">←</span> Back to Home</a>
-    <div class="place-card program-card">
-      <a class="setting book-open" href="#service">
-        <img src="assets/program-booklet.webp" alt="An ivory T &amp; S wedding program with two gold rings, blush roses and a plum ribbon" width="1152" height="768">
-        <span>Open the book &nbsp; ↗</span>
-      </a>
+    <a class="place-card program-card" href="#service" aria-label="Open the Program">
+      <div class="setting">
+        <img src="assets/program-booklet.webp" alt="" width="1152" height="768">
+      </div>
       <div class="program-intro">
         <p class="eyebrow">Tolulope &amp; Samuel</p>
         <h1>Program of <em>Events</em></h1>
-        <p class="program-date">Tuesday, December 29, 2026</p>
-        <p class="venue">The Pearl Event Center</p>
-        <p class="address">951 Tristar Dr, Webster, Texas 77598</p>
-        <nav class="program-jump" aria-label="Jump to a section">
-          <button type="button" data-jump="service">Ceremony <span aria-hidden="true">↓</span></button>
-          <button type="button" data-jump="reception">Reception <span aria-hidden="true">↓</span></button>
-        </nav>
+        <p class="program-date">December 29, 2026</p>
+        <span class="open-program">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"/></svg>
+          Open the Program <span aria-hidden="true">→</span>
+        </span>
       </div>
-    </div>
+    </a>
+    <details class="program-location">
+      <summary>Venue details</summary>
+      <p>The Pearl Event Center<br>951 Tristar Dr, Webster, Texas 77598</p>
+    </details>
     <div class="book-reader">
       <nav class="page-links" aria-label="Program pages">
         <a href="#program">← Cover</a><a href="#service">Ceremony</a><a href="#reception">Reception →</a>
